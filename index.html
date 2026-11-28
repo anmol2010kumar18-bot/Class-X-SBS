@@ -1148,6 +1148,279 @@ html,body{font-family:'Sora','DM Sans',sans-serif}
 </style>
 </head>
 <body>
+<!-- INTRO LOADER: Jurassic Park scene, shown right after sign-in (not when the sign-in page opens) -->
+<div id="introLoader" role="status" aria-live="polite" aria-label="Loading USCD DAV Class 10 Jurassic Park">
+<style>
+#introLoader{display:none;position:fixed;inset:0;z-index:99999;background:#0b1c36;overflow:hidden;opacity:1;transition:opacity .7s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#introLoader.il-on{display:block}
+#introLoader.il-out{opacity:0;pointer-events:none}
+#introLoader svg{position:absolute;display:block}
+#introLoader .il-top{position:absolute;top:4.5vh;left:0;right:0;text-align:center;padding:0 14px;pointer-events:none;z-index:2}
+#introLoader .il-l1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(20px,4.6vw,46px);color:#fff7e0;text-shadow:0 2px 16px rgba(0,0,0,.65);letter-spacing:.5px;line-height:1.15}
+#introLoader .il-l2{margin-top:6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(18px,4vw,38px);color:#ffd27a;letter-spacing:3px;text-transform:uppercase;line-height:1.2;text-shadow:0 0 18px rgba(255,170,60,.75),0 2px 10px rgba(0,0,0,.6)}
+#introLoader .il-l2.il-glow{animation:il-glow 1.6s ease-in-out infinite alternate}
+@keyframes il-glow{from{text-shadow:0 0 10px rgba(255,170,60,.45),0 2px 10px rgba(0,0,0,.6)}to{text-shadow:0 0 28px rgba(255,190,80,.95),0 2px 10px rgba(0,0,0,.6)}}
+#introLoader .il-w{display:inline-block;white-space:nowrap}
+#introLoader .il-ch{display:inline-block;opacity:0;animation:il-ch .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes il-ch{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+#introLoader .il-bottom{position:absolute;left:0;right:0;bottom:3.5vh;display:flex;flex-direction:column;align-items:center;gap:9px;color:#fff6e0;padding:0 24px;text-align:center;z-index:2;pointer-events:none}
+#introLoader .il-msg{font-size:clamp(12px,2.6vw,15px);text-shadow:0 1px 8px rgba(0,0,0,.8);min-height:20px}
+#introLoader .il-bar{width:min(320px,70vw);height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+#introLoader .il-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a020,#ffd27a);border-radius:99px;transition:width .25s linear}
+#introLoader .il-skip{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+@keyframes il-pan{from{transform:translateX(0)}to{transform:translateX(var(--pan,0px))}}
+@media (prefers-reduced-motion:reduce){#introLoader .il-ch{opacity:1}}
+
+#introLoader .il-leg,#introLoader .il-pw,#introLoader .il-ttail,#introLoader .il-tarm,#introLoader .il-jaw,#introLoader .il-thead,#introLoader .il-thead2,#introLoader .il-ttail2,#introLoader .il-ttail3,#introLoader .il-neck,#introLoader .il-ctail,#introLoader .il-mtail,#introLoader .il-dw,#introLoader .il-mk{transform-box:fill-box}
+#introLoader .il-leg{transform-origin:50% 0}
+#introLoader .il-A2{animation:il-sw 1.3s ease-in-out infinite;--r:13deg}
+#introLoader .il-B2{animation:il-sw 1.3s ease-in-out infinite;animation-delay:-.65s;--r:13deg}
+#introLoader .il-A3{animation:il-sw 3.2s ease-in-out infinite;--r:7deg}
+#introLoader .il-B3{animation:il-sw 3.2s ease-in-out infinite;animation-delay:-1.6s;--r:7deg}
+#introLoader .il-A4{animation:il-sw .42s ease-in-out infinite;--r:38deg}
+#introLoader .il-B4{animation:il-sw .42s ease-in-out infinite;animation-delay:-.21s;--r:38deg}
+#introLoader .il-A5{animation:il-sw .16s ease-in-out infinite;--r:40deg}
+#introLoader .il-B5{animation:il-sw .16s ease-in-out infinite;animation-delay:-.08s;--r:40deg}
+@keyframes il-sw{0%,100%{transform:rotate(calc(var(--r) * -1))}50%{transform:rotate(var(--r))}}
+#introLoader .il-bobd{animation:il-bobd .65s ease-in-out infinite alternate}
+#introLoader .il-bobd2{animation:il-bobd .65s ease-in-out infinite alternate;animation-delay:-.3s}
+@keyframes il-bobd{to{transform:translateY(-3px)}}
+#introLoader .il-ttail{transform-origin:100% 40%;animation:il-tsw 1.6s ease-in-out infinite alternate}
+#introLoader .il-ttail2{transform-origin:100% 40%;animation:il-tsw 1.2s ease-in-out infinite alternate}
+#introLoader .il-ttail3{transform-origin:100% 30%;animation:il-tsw 3s ease-in-out infinite alternate}
+@keyframes il-tsw{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+#introLoader .il-tarm{transform-origin:0 0;animation:il-arm .5s ease-in-out infinite alternate}
+@keyframes il-arm{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+#introLoader .il-thead{animation:il-hd 4.2s ease-in-out infinite}
+@keyframes il-hd{0%,55%{transform:rotate(0)}62%,84%{transform:rotate(-4deg) translateY(-3px)}100%{transform:rotate(0)}}
+#introLoader .il-jaw{transform-origin:0 0;animation:il-jaw 4.2s ease-in-out infinite}
+@keyframes il-jaw{0%,56%{transform:rotate(0)}64%,82%{transform:rotate(17deg)}92%,100%{transform:rotate(0)}}
+#introLoader .il-shake{animation:il-shk 4.2s linear infinite}
+@keyframes il-shk{0%,60%{transform:none}62%{transform:translate(-2px,1px)}64%{transform:translate(2px,-1px)}66%{transform:translate(-1.5px,-1px)}68%{transform:translate(2px,1.5px)}70%{transform:translate(-2px,0)}72%{transform:translate(1.5px,-1px)}74%{transform:translate(-1px,1px)}76%{transform:translate(1px,0)}78%,100%{transform:none}}
+#introLoader .il-thead2{transform-origin:20% 60%;animation:il-nod 2.6s ease-in-out infinite alternate}
+@keyframes il-nod{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+#introLoader .il-neck{transform-origin:0 100%;animation:il-neck 5s ease-in-out infinite alternate}
+@keyframes il-neck{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#introLoader .il-scroll{will-change:transform}
+#introLoader .il-s-far{animation:il-scroll 70s linear infinite}
+#introLoader .il-s-mid{animation:il-scroll 26s linear infinite}
+#introLoader .il-s-ground{animation:il-scroll 8s linear infinite}
+#introLoader .il-s-fg{animation:il-scroll 4.5s linear infinite}
+@keyframes il-scroll{to{transform:translateX(-800px)}}
+#introLoader .il-sun{animation:il-sun 6s ease-out both}
+@keyframes il-sun{from{transform:translateY(70px)}to{transform:none}}
+#introLoader .il-cloud{animation:il-cloud 70s linear infinite}
+#introLoader .il-c1{animation-delay:-24s}
+#introLoader .il-c2{animation-duration:95s;animation-delay:-50s}
+@keyframes il-cloud{from{transform:translateX(-140px)}to{transform:translateX(980px)}}
+#introLoader .il-mist{animation:il-mist 18s ease-in-out infinite alternate}
+@keyframes il-mist{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+#introLoader .il-smoke{transform-box:fill-box;transform-origin:50% 50%;animation:il-smoke 6s ease-out infinite}
+@keyframes il-smoke{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(26px,-130px) scale(2.2)}}
+#introLoader .il-lava{animation:il-lava 1.4s ease-in-out infinite alternate}
+@keyframes il-lava{from{opacity:.55}to{opacity:1}}
+#introLoader .il-p1{animation:il-pf1 12s linear infinite;animation-delay:-3s}
+#introLoader .il-p2{animation:il-pf1 17s linear infinite;animation-delay:-9s}
+#introLoader .il-p3{animation:il-pf3 21s linear infinite;animation-delay:-5s}
+@keyframes il-pf1{from{transform:translateX(-170px)}to{transform:translateX(980px)}}
+@keyframes il-pf3{from{transform:translateX(980px)}to{transform:translateX(-170px)}}
+#introLoader .il-pbob{animation:il-pbob 1.8s ease-in-out infinite alternate}
+@keyframes il-pbob{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+#introLoader .il-pw{transform-origin:100% 100%;animation:il-pfl .8s ease-in-out infinite alternate}
+#introLoader .il-pw2{animation-delay:-.12s}
+@keyframes il-pfl{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+#introLoader .il-chase-m{animation:il-chase 7s linear infinite;animation-delay:-2s}
+#introLoader .il-chase-c{animation:il-chase 7s linear infinite;animation-delay:-2.75s}
+@keyframes il-chase{from{transform:translateX(-120px)}to{transform:translateX(930px)}}
+#introLoader .il-mb{animation:il-mbob .16s ease-in-out infinite alternate}
+@keyframes il-mbob{to{transform:translateY(-1.5px)}}
+#introLoader .il-catb{animation:il-cbob .42s ease-in-out infinite alternate}
+@keyframes il-cbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(3deg)}}
+#introLoader .il-ctail{transform-origin:100% 100%;animation:il-ct .5s ease-in-out infinite alternate}
+@keyframes il-ct{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+#introLoader .il-df1{animation:il-d1 9s ease-in-out infinite}
+#introLoader .il-df2{animation:il-d2 11s ease-in-out infinite;animation-delay:-4s}
+@keyframes il-d1{0%,100%{transform:translate(120px,300px)}20%{transform:translate(230px,270px)}40%{transform:translate(210px,320px)}60%{transform:translate(380px,290px)}80%{transform:translate(330px,330px)}}
+@keyframes il-d2{0%,100%{transform:translate(560px,310px)}25%{transform:translate(470px,290px)}50%{transform:translate(520px,260px)}75%{transform:translate(640px,300px)}}
+#introLoader .il-dfb{animation:il-dfb .5s ease-in-out infinite alternate}
+@keyframes il-dfb{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+#introLoader .il-dw{transform-origin:100% 100%;animation:il-dw .07s linear infinite alternate}
+@keyframes il-dw{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}
+#introLoader .il-tw{animation:il-tw 2.4s ease-in-out infinite}
+#introLoader .il-d1{animation-delay:-.8s}
+#introLoader .il-d2{animation-delay:-1.6s}
+@keyframes il-tw{50%{opacity:.25}}
+#introLoader .il-ff{animation:il-ff 3s ease-in-out infinite}
+@keyframes il-ff{0%,100%{opacity:.1;transform:translate(0,0)}50%{opacity:1;transform:translate(12px,-16px)}}
+#introLoader .il-mk{transform-origin:50% 100%;transform-box:fill-box}
+@keyframes mk1-x{0%{transform:translateX(186.0px)}8%{transform:translateX(186.0px)}12%{transform:translateX(255.0px)}16%{transform:translateX(324.0px)}22%{transform:translateX(324.0px)}30%{transform:translateX(436.0px)}38%{transform:translateX(436.0px)}42%{transform:translateX(505.0px)}46%{transform:translateX(574.0px)}58%{transform:translateX(574.0px)}62%{transform:translateX(505.0px)}66%{transform:translateX(436.0px)}72%{transform:translateX(436.0px)}78%{transform:translateX(324.0px)}84%{transform:translateX(324.0px)}88%{transform:translateX(255.0px)}92%{transform:translateX(186.0px)}100%{transform:translateX(186.0px)}}
+@keyframes mk1-y{0%{transform:translateY(208.0px);animation-timing-function:linear}8%{transform:translateY(208.0px);animation-timing-function:ease-out}12%{transform:translateY(158.0px);animation-timing-function:ease-in}16%{transform:translateY(204.0px);animation-timing-function:linear}22%{transform:translateY(204.0px);animation-timing-function:linear}30%{transform:translateY(196.0px);animation-timing-function:linear}38%{transform:translateY(196.0px);animation-timing-function:ease-out}42%{transform:translateY(150.0px);animation-timing-function:ease-in}46%{transform:translateY(202.0px);animation-timing-function:linear}58%{transform:translateY(202.0px);animation-timing-function:ease-out}62%{transform:translateY(150.0px);animation-timing-function:ease-in}66%{transform:translateY(196.0px);animation-timing-function:linear}72%{transform:translateY(196.0px);animation-timing-function:linear}78%{transform:translateY(204.0px);animation-timing-function:linear}84%{transform:translateY(204.0px);animation-timing-function:ease-out}88%{transform:translateY(158.0px);animation-timing-function:ease-in}92%{transform:translateY(208.0px);animation-timing-function:linear}100%{transform:translateY(208.0px);animation-timing-function:linear}}
+@keyframes mk1-f{0%{transform:scaleX(1) rotate(0deg)}8%{transform:scaleX(1) rotate(0deg)}12%{transform:scaleX(1) rotate(-22deg)}16%{transform:scaleX(1) rotate(6deg)}19%{transform:scaleX(1) rotate(0deg)}38%{transform:scaleX(1) rotate(0deg)}42%{transform:scaleX(1) rotate(-22deg)}46%{transform:scaleX(1) rotate(6deg)}49%{transform:scaleX(1) rotate(0deg)}57.3%{transform:scaleX(1) rotate(0deg)}57.5%{transform:scaleX(-1) rotate(0deg)}58%{transform:scaleX(-1) rotate(0deg)}62%{transform:scaleX(-1) rotate(-22deg)}66%{transform:scaleX(-1) rotate(6deg)}69%{transform:scaleX(-1) rotate(0deg)}84%{transform:scaleX(-1) rotate(0deg)}88%{transform:scaleX(-1) rotate(-22deg)}92%{transform:scaleX(-1) rotate(6deg)}95%{transform:scaleX(-1) rotate(0deg)}99.3%{transform:scaleX(-1) rotate(0deg)}99.5%{transform:scaleX(1) rotate(0deg)}100%{transform:scaleX(1) rotate(0deg)}}
+.mk1-x{animation:mk1-x 14s linear infinite}.mk1-y{animation:mk1-y 14s linear infinite}.mk1-f{animation:mk1-f 14s linear infinite}
+@keyframes mk2-x{0%{transform:translateX(574.0px)}6%{transform:translateX(574.0px)}10%{transform:translateX(505.0px)}14%{transform:translateX(436.0px)}30%{transform:translateX(436.0px)}36%{transform:translateX(324.0px)}42%{transform:translateX(324.0px)}46%{transform:translateX(255.0px)}50%{transform:translateX(186.0px)}62%{transform:translateX(186.0px)}66%{transform:translateX(255.0px)}70%{transform:translateX(324.0px)}72%{transform:translateX(324.0px)}78%{transform:translateX(436.0px)}80%{transform:translateX(436.0px)}84%{transform:translateX(505.0px)}88%{transform:translateX(574.0px)}100%{transform:translateX(574.0px)}}
+@keyframes mk2-y{0%{transform:translateY(202.0px);animation-timing-function:linear}6%{transform:translateY(202.0px);animation-timing-function:ease-out}10%{transform:translateY(150.0px);animation-timing-function:ease-in}14%{transform:translateY(196.0px);animation-timing-function:linear}30%{transform:translateY(196.0px);animation-timing-function:linear}36%{transform:translateY(204.0px);animation-timing-function:linear}42%{transform:translateY(204.0px);animation-timing-function:ease-out}46%{transform:translateY(158.0px);animation-timing-function:ease-in}50%{transform:translateY(208.0px);animation-timing-function:linear}62%{transform:translateY(208.0px);animation-timing-function:ease-out}66%{transform:translateY(158.0px);animation-timing-function:ease-in}70%{transform:translateY(204.0px);animation-timing-function:linear}72%{transform:translateY(204.0px);animation-timing-function:linear}78%{transform:translateY(196.0px);animation-timing-function:linear}80%{transform:translateY(196.0px);animation-timing-function:ease-out}84%{transform:translateY(150.0px);animation-timing-function:ease-in}88%{transform:translateY(202.0px);animation-timing-function:linear}100%{transform:translateY(202.0px);animation-timing-function:linear}}
+@keyframes mk2-f{0%{transform:scaleX(-1) rotate(0deg)}6%{transform:scaleX(-1) rotate(0deg)}10%{transform:scaleX(-1) rotate(-22deg)}14%{transform:scaleX(-1) rotate(6deg)}17%{transform:scaleX(-1) rotate(0deg)}42%{transform:scaleX(-1) rotate(0deg)}46%{transform:scaleX(-1) rotate(-22deg)}50%{transform:scaleX(-1) rotate(6deg)}53%{transform:scaleX(-1) rotate(0deg)}60.3%{transform:scaleX(-1) rotate(0deg)}60.5%{transform:scaleX(1) rotate(0deg)}62%{transform:scaleX(1) rotate(0deg)}66%{transform:scaleX(1) rotate(-22deg)}70%{transform:scaleX(1) rotate(6deg)}73%{transform:scaleX(1) rotate(0deg)}80%{transform:scaleX(1) rotate(0deg)}84%{transform:scaleX(1) rotate(-22deg)}88%{transform:scaleX(1) rotate(6deg)}91%{transform:scaleX(1) rotate(0deg)}99.3%{transform:scaleX(1) rotate(0deg)}99.5%{transform:scaleX(-1) rotate(0deg)}100%{transform:scaleX(-1) rotate(0deg)}}
+.mk2-x{animation:mk2-x 17s linear infinite}.mk2-y{animation:mk2-y 17s linear infinite}.mk2-f{animation:mk2-f 17s linear infinite}
+
+@media (prefers-reduced-motion:reduce){#introLoader .il-p1,#introLoader .il-p2,#introLoader .il-p3,#introLoader .il-chase-m,#introLoader .il-chase-c,#introLoader .il-df1,#introLoader .il-df2{display:none}}
+</style>
+<svg id="ilSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c36"/><stop offset=".3" stop-color="#2a3f66"/><stop offset=".55" stop-color="#b9583a"/><stop offset=".78" stop-color="#f2a65a"/><stop offset="1" stop-color="#ffd694"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#fff2c2" stop-opacity=".95"/><stop offset=".3" stop-color="#ffc26a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="gSunShade" cx=".4" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity=".25"/></radialGradient>
+<linearGradient id="gMount" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a73"/><stop offset="1" stop-color="#2f2a4d"/></linearGradient>
+<linearGradient id="gVolc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a48"/><stop offset="1" stop-color="#2b2236"/></linearGradient>
+<linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2f18"/><stop offset=".5" stop-color="#7a5430"/><stop offset="1" stop-color="#3d2612"/></linearGradient>
+<linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5a47"/><stop offset="1" stop-color="#16342a"/></linearGradient>
+<linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6e38"/><stop offset=".5" stop-color="#25502c"/><stop offset="1" stop-color="#143118"/></linearGradient>
+<linearGradient id="gTrex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8f45"/><stop offset=".55" stop-color="#5a6c30"/><stop offset="1" stop-color="#3a4722"/></linearGradient>
+<linearGradient id="gTrexFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5a29"/><stop offset="1" stop-color="#2d3818"/></linearGradient>
+<linearGradient id="gTrexJaw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7c3a"/><stop offset="1" stop-color="#c9c48c"/></linearGradient>
+<linearGradient id="gTri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9d77"/><stop offset=".6" stop-color="#6c7c5a"/><stop offset="1" stop-color="#4a573d"/></linearGradient>
+<radialGradient id="gFrill" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#d79a5e"/><stop offset=".7" stop-color="#b3703c"/><stop offset="1" stop-color="#7c4724"/></radialGradient>
+<linearGradient id="gHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#c9b78a"/></linearGradient>
+<linearGradient id="gBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3a8"/><stop offset="1" stop-color="#5f7580"/></linearGradient>
+<linearGradient id="gBrFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c8088"/><stop offset="1" stop-color="#47606a"/></linearGradient>
+<radialGradient id="gVig" cx=".5" cy=".5" r=".78"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+</defs><g class="il-shake"><rect width="800" height="450" fill="url(#gSky)"/><g fill="#fff" opacity=".7"><circle class="il-tw" cx="60" cy="30" r="1.4"/><circle class="il-tw il-d1" cx="210" cy="18" r="1.1"/><circle class="il-tw il-d2" cx="360" cy="40" r="1.3"/><circle class="il-tw" cx="520" cy="22" r="1.1"/><circle class="il-tw il-d1" cx="660" cy="46" r="1.3"/></g><g class="il-sun"><circle cx="400" cy="290" r="250" fill="url(#gGlow)"/><circle cx="400" cy="290" r="62" fill="#ffe7a6"/><circle cx="400" cy="290" r="62" fill="url(#gSunShade)"/></g><g class="il-cloud il-c1"><ellipse cx="0" cy="96" rx="80" ry="14" fill="#f4a869" opacity=".75"/><ellipse cx="-30" cy="88" rx="40" ry="14" fill="#f8bd84" opacity=".75"/><ellipse cx="30" cy="86" rx="46" ry="15" fill="#f8bd84" opacity=".7"/></g><g class="il-cloud il-c2"><ellipse cx="0" cy="150" rx="64" ry="11" fill="#e9895a" opacity=".6"/><ellipse cx="-22" cy="143" rx="32" ry="11" fill="#f1a06e" opacity=".6"/></g><path d="M0,300 C60,270 110,262 170,284 C220,300 270,268 330,262 C400,256 440,290 500,284 C560,276 600,250 660,240 L800,300 L800,450 L0,450Z" fill="url(#gMount)"/><path d="M560,320 C600,300 640,240 690,196 L722,196 C760,236 790,290 820,326Z" fill="url(#gVolc)"/><path d="M690,196 C700,200 712,200 722,196 C716,190 696,190 690,196Z" fill="#ff7a24"/><ellipse class="il-lava" cx="706" cy="193" rx="16" ry="6" fill="#ffb347"/><path d="M700,200 C696,230 690,252 680,282 M712,200 C718,236 726,262 736,292" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle class="il-smoke" style="animation-delay:-0s" cx="706" cy="190" r="16" fill="#5b4a4a"/><circle class="il-smoke" style="animation-delay:-1.2s" cx="712" cy="190" r="22" fill="#5b4a4a"/><circle class="il-smoke" style="animation-delay:-2.4s" cx="702" cy="190" r="28" fill="#5b4a4a"/><circle class="il-smoke" style="animation-delay:-3.6s" cx="714" cy="190" r="20" fill="#5b4a4a"/><circle class="il-smoke" style="animation-delay:-4.8s" cx="704" cy="190" r="26" fill="#5b4a4a"/><g transform="translate(420,178) scale(0.95)" opacity=".62">
+<g transform="translate(150,140)"><g class="il-leg il-A3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBrFar)"/></g></g>
+<g transform="translate(86,140)"><g class="il-leg il-B3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBrFar)"/></g></g>
+<g class="il-ttail3"><path d="M56,112 C30,118 4,130 -34,154 C10,144 40,146 62,142Z" fill="url(#gBr)"/></g>
+<ellipse cx="120" cy="118" rx="72" ry="40" fill="url(#gBr)"/>
+<g class="il-neck"><path d="M160,100 C196,84 212,30 214,-70 L232,-72 C234,6 222,84 190,128Z" fill="url(#gBr)"/><ellipse cx="240" cy="-76" rx="17" ry="9" fill="url(#gBr)"/><circle cx="244" cy="-79" r="1.8" fill="#0f1a14"/></g>
+<g transform="translate(176,140)"><g class="il-leg il-B3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBr)"/></g></g>
+<g transform="translate(112,140)"><g class="il-leg il-A3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBr)"/></g></g>
+</g><g transform="translate(640,214) scale(0.62)" opacity=".5">
+<g transform="translate(150,140)"><g class="il-leg il-A3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBrFar)"/></g></g>
+<g transform="translate(86,140)"><g class="il-leg il-B3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBrFar)"/></g></g>
+<g class="il-ttail3"><path d="M56,112 C30,118 4,130 -34,154 C10,144 40,146 62,142Z" fill="url(#gBr)"/></g>
+<ellipse cx="120" cy="118" rx="72" ry="40" fill="url(#gBr)"/>
+<g class="il-neck"><path d="M160,100 C196,84 212,30 214,-70 L232,-72 C234,6 222,84 190,128Z" fill="url(#gBr)"/><ellipse cx="240" cy="-76" rx="17" ry="9" fill="url(#gBr)"/><circle cx="244" cy="-79" r="1.8" fill="#0f1a14"/></g>
+<g transform="translate(176,140)"><g class="il-leg il-B3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBr)"/></g></g>
+<g transform="translate(112,140)"><g class="il-leg il-A3"><rect x="-11" y="0" width="22" height="60" rx="9" fill="url(#gBr)"/></g></g>
+</g><g transform="translate(0,70)"><g class="il-p3"><g class="il-pbob"><g transform="scale(0.55) scale(-1,1)" opacity=".85">
+<g class="il-pw il-pw2"><path d="M2,-3 C-22,-40 -62,-54 -100,-44 C-72,-34 -52,-22 -34,-2Z" fill="#4f3a2c"/></g>
+<path d="M-14,0 L-36,4 L-14,4Z" fill="#6b4c37"/><ellipse cx="0" cy="0" rx="16" ry="6.4" fill="#8a6a50"/><path d="M12,-3 L50,-6 L14,3Z" fill="#9a7a5e"/><path d="M8,-4 C0,-10 -10,-15 -22,-15 C-12,-8 -4,-2 6,0Z" fill="#c4553b"/><circle cx="16" cy="-3" r="1.4" fill="#111"/><path d="M-2,5 l-2,9 M4,5 l1,8" stroke="#5a4130" stroke-width="1.6" stroke-linecap="round"/>
+<g class="il-pw"><path d="M2,-3 C-22,-40 -62,-54 -100,-44 C-72,-34 -52,-22 -34,-2Z" fill="#a07c58"/><path d="M2,-3 L-80,-46 M0,-3 L-60,-38 M0,-3 L-44,-24" stroke="#6b4c37" stroke-width="1.2" opacity=".7" fill="none"/></g>
+</g></g></g></g><g transform="translate(0,108)"><g class="il-p2"><g class="il-pbob"><g transform="scale(0.70)" opacity=".92">
+<g class="il-pw il-pw2"><path d="M2,-3 C-22,-40 -62,-54 -100,-44 C-72,-34 -52,-22 -34,-2Z" fill="#4f3a2c"/></g>
+<path d="M-14,0 L-36,4 L-14,4Z" fill="#6b4c37"/><ellipse cx="0" cy="0" rx="16" ry="6.4" fill="#8a6a50"/><path d="M12,-3 L50,-6 L14,3Z" fill="#9a7a5e"/><path d="M8,-4 C0,-10 -10,-15 -22,-15 C-12,-8 -4,-2 6,0Z" fill="#c4553b"/><circle cx="16" cy="-3" r="1.4" fill="#111"/><path d="M-2,5 l-2,9 M4,5 l1,8" stroke="#5a4130" stroke-width="1.6" stroke-linecap="round"/>
+<g class="il-pw"><path d="M2,-3 C-22,-40 -62,-54 -100,-44 C-72,-34 -52,-22 -34,-2Z" fill="#a07c58"/><path d="M2,-3 L-80,-46 M0,-3 L-60,-38 M0,-3 L-44,-24" stroke="#6b4c37" stroke-width="1.2" opacity=".7" fill="none"/></g>
+</g></g></g></g><g class="il-mist il-m-a"><ellipse cx="200" cy="318" rx="260" ry="16" fill="#e8d8c8" opacity=".16"/><ellipse cx="620" cy="326" rx="240" ry="14" fill="#e8d8c8" opacity=".14"/></g><g class="il-scroll il-s-far"><path id="hillF" d="M0,330 C80,300 160,312 240,326 C330,340 400,296 500,304 C600,312 680,336 800,330 L800,450 L0,450Z" fill="url(#gHill)" opacity=".9"/><path d="M800,330 C880,300 960,312 1040,326 C1130,340 1200,296 1300,304 C1400,312 1480,336 1600,330 L1600,450 L800,450Z" fill="url(#gHill)" opacity=".9"/></g><g class="il-scroll il-s-mid"><g><path d="M113,392 C116,330 121,250 122,130 L138,130 C139,250 144,330 147,392Z" fill="url(#gTrunk)"/><path d="M132,150 C134,220 136,300 138,380" fill="none" stroke="#2a190c" stroke-opacity=".35" stroke-width="3"/><path d="M130,222 C149,210 169,214 186,210" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M130,220 C149,208 169,212 186,208" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="194" cy="202" rx="14" ry="5" transform="rotate(-25 186 208)"/><ellipse cx="196" cy="210" rx="13" ry="4.6" transform="rotate(18 186 208)"/></g><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(130,128) rotate(-160) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(130,128) rotate(-130) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#318a42" transform="translate(130,128) rotate(-100) scale(0.90)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(130,128) rotate(-70) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(130,128) rotate(-40) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(130,128) rotate(-15) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(130,128) rotate(-185) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(130,128) rotate(-115) scale(0.70)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(130,128) rotate(-65) scale(0.70)"/><path d="M363,392 C366,330 371,250 372,130 L388,130 C389,250 394,330 397,392Z" fill="url(#gTrunk)"/><path d="M382,150 C384,220 386,300 388,380" fill="none" stroke="#2a190c" stroke-opacity=".35" stroke-width="3"/><path d="M380,224 C360,212 340,216 324,206" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M380,222 C360,210 340,214 324,204" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="316" cy="198" rx="14" ry="5" transform="rotate(-25 324 204)"/><ellipse cx="314" cy="206" rx="13" ry="4.6" transform="rotate(18 324 204)"/></g><path d="M380,214 C399,202 419,206 436,198" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M380,212 C399,200 419,204 436,196" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="444" cy="190" rx="14" ry="5" transform="rotate(-25 436 196)"/><ellipse cx="446" cy="198" rx="13" ry="4.6" transform="rotate(18 436 196)"/></g><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(380,128) rotate(-160) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(380,128) rotate(-130) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#318a42" transform="translate(380,128) rotate(-100) scale(0.90)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(380,128) rotate(-70) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(380,128) rotate(-40) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(380,128) rotate(-15) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(380,128) rotate(-185) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(380,128) rotate(-115) scale(0.70)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(380,128) rotate(-65) scale(0.70)"/><path d="M613,392 C616,330 621,250 622,130 L638,130 C639,250 644,330 647,392Z" fill="url(#gTrunk)"/><path d="M632,150 C634,220 636,300 638,380" fill="none" stroke="#2a190c" stroke-opacity=".35" stroke-width="3"/><path d="M630,222 C610,210 590,214 574,204" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M630,220 C610,208 590,212 574,202" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="566" cy="196" rx="14" ry="5" transform="rotate(-25 574 202)"/><ellipse cx="564" cy="204" rx="13" ry="4.6" transform="rotate(18 574 202)"/></g><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(630,128) rotate(-160) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(630,128) rotate(-130) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#318a42" transform="translate(630,128) rotate(-100) scale(0.90)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(630,128) rotate(-70) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(630,128) rotate(-40) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(630,128) rotate(-15) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(630,128) rotate(-185) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(630,128) rotate(-115) scale(0.70)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(630,128) rotate(-65) scale(0.70)"/><g class="il-m1"><g class="mk1-x"><g class="mk1-y"><g class="mk1-f il-mk"><path d="M-8,-10 C-26,-8 -32,-28 -21,-36 C-16,-40 -12,-35 -15,-31" fill="none" stroke="#5c3f24" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-5" cy="-4" rx="4.4" ry="6.2" fill="#5c3f24"/><ellipse cx="0" cy="-15" rx="9.5" ry="11.5" fill="#7d5533"/><ellipse cx="2.5" cy="-13" rx="5.2" ry="7.4" fill="#d4ae84"/><path d="M5,-21 C10,-18 13,-14 14,-9" fill="none" stroke="#6b4527" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="7" cy="-3" rx="4.2" ry="5.8" fill="#6b4527"/><circle cx="8" cy="-31" r="7.8" fill="#7d5533"/><circle cx="2.5" cy="-32" r="3.2" fill="#d4ae84"/><ellipse cx="11.5" cy="-30" rx="5.2" ry="5.6" fill="#e8c9a3"/><circle cx="12.8" cy="-32" r="1.15" fill="#1a1008"/><path d="M11,-27 C13,-26 15,-27 16,-28" fill="none" stroke="#5a3a20" stroke-width=".9" stroke-linecap="round"/></g></g></g></g><g class="il-m2"><g class="mk2-x"><g class="mk2-y"><g class="mk2-f il-mk"><path d="M-8,-10 C-26,-8 -32,-28 -21,-36 C-16,-40 -12,-35 -15,-31" fill="none" stroke="#5c3f24" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-5" cy="-4" rx="4.4" ry="6.2" fill="#5c3f24"/><ellipse cx="0" cy="-15" rx="9.5" ry="11.5" fill="#7d5533"/><ellipse cx="2.5" cy="-13" rx="5.2" ry="7.4" fill="#d4ae84"/><path d="M5,-21 C10,-18 13,-14 14,-9" fill="none" stroke="#6b4527" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="7" cy="-3" rx="4.2" ry="5.8" fill="#6b4527"/><circle cx="8" cy="-31" r="7.8" fill="#7d5533"/><circle cx="2.5" cy="-32" r="3.2" fill="#d4ae84"/><ellipse cx="11.5" cy="-30" rx="5.2" ry="5.6" fill="#e8c9a3"/><circle cx="12.8" cy="-32" r="1.15" fill="#1a1008"/><path d="M11,-27 C13,-26 15,-27 16,-28" fill="none" stroke="#5a3a20" stroke-width=".9" stroke-linecap="round"/></g></g></g></g></g><g transform="translate(800,0)"><path d="M113,392 C116,330 121,250 122,130 L138,130 C139,250 144,330 147,392Z" fill="url(#gTrunk)"/><path d="M132,150 C134,220 136,300 138,380" fill="none" stroke="#2a190c" stroke-opacity=".35" stroke-width="3"/><path d="M130,222 C149,210 169,214 186,210" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M130,220 C149,208 169,212 186,208" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="194" cy="202" rx="14" ry="5" transform="rotate(-25 186 208)"/><ellipse cx="196" cy="210" rx="13" ry="4.6" transform="rotate(18 186 208)"/></g><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(130,128) rotate(-160) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(130,128) rotate(-130) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#318a42" transform="translate(130,128) rotate(-100) scale(0.90)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(130,128) rotate(-70) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(130,128) rotate(-40) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(130,128) rotate(-15) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(130,128) rotate(-185) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(130,128) rotate(-115) scale(0.70)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(130,128) rotate(-65) scale(0.70)"/><path d="M363,392 C366,330 371,250 372,130 L388,130 C389,250 394,330 397,392Z" fill="url(#gTrunk)"/><path d="M382,150 C384,220 386,300 388,380" fill="none" stroke="#2a190c" stroke-opacity=".35" stroke-width="3"/><path d="M380,224 C360,212 340,216 324,206" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M380,222 C360,210 340,214 324,204" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="316" cy="198" rx="14" ry="5" transform="rotate(-25 324 204)"/><ellipse cx="314" cy="206" rx="13" ry="4.6" transform="rotate(18 324 204)"/></g><path d="M380,214 C399,202 419,206 436,198" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M380,212 C399,200 419,204 436,196" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="444" cy="190" rx="14" ry="5" transform="rotate(-25 436 196)"/><ellipse cx="446" cy="198" rx="13" ry="4.6" transform="rotate(18 436 196)"/></g><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(380,128) rotate(-160) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(380,128) rotate(-130) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#318a42" transform="translate(380,128) rotate(-100) scale(0.90)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(380,128) rotate(-70) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(380,128) rotate(-40) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(380,128) rotate(-15) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(380,128) rotate(-185) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(380,128) rotate(-115) scale(0.70)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(380,128) rotate(-65) scale(0.70)"/><path d="M613,392 C616,330 621,250 622,130 L638,130 C639,250 644,330 647,392Z" fill="url(#gTrunk)"/><path d="M632,150 C634,220 636,300 638,380" fill="none" stroke="#2a190c" stroke-opacity=".35" stroke-width="3"/><path d="M630,222 C610,210 590,214 574,204" fill="none" stroke="#5b3b20" stroke-width="9" stroke-linecap="round"/><path d="M630,220 C610,208 590,212 574,202" fill="none" stroke="#7a5430" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/><g fill="#2f7a3a" opacity=".95"><ellipse cx="566" cy="196" rx="14" ry="5" transform="rotate(-25 574 202)"/><ellipse cx="564" cy="204" rx="13" ry="4.6" transform="rotate(18 574 202)"/></g><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(630,128) rotate(-160) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(630,128) rotate(-130) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#318a42" transform="translate(630,128) rotate(-100) scale(0.90)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#2c7a3a" transform="translate(630,128) rotate(-70) scale(0.86)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#235f30" transform="translate(630,128) rotate(-40) scale(0.78)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(630,128) rotate(-15) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#1d5028" transform="translate(630,128) rotate(-185) scale(0.66)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(630,128) rotate(-115) scale(0.70)"/><path d="M0,0 C22,-22 66,-20 96,8 C66,-4 26,-2 0,0Z" fill="#3a9a4c" transform="translate(630,128) rotate(-65) scale(0.70)"/><g class="il-m1"><g class="mk1-x"><g class="mk1-y"><g class="mk1-f il-mk"><path d="M-8,-10 C-26,-8 -32,-28 -21,-36 C-16,-40 -12,-35 -15,-31" fill="none" stroke="#5c3f24" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-5" cy="-4" rx="4.4" ry="6.2" fill="#5c3f24"/><ellipse cx="0" cy="-15" rx="9.5" ry="11.5" fill="#7d5533"/><ellipse cx="2.5" cy="-13" rx="5.2" ry="7.4" fill="#d4ae84"/><path d="M5,-21 C10,-18 13,-14 14,-9" fill="none" stroke="#6b4527" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="7" cy="-3" rx="4.2" ry="5.8" fill="#6b4527"/><circle cx="8" cy="-31" r="7.8" fill="#7d5533"/><circle cx="2.5" cy="-32" r="3.2" fill="#d4ae84"/><ellipse cx="11.5" cy="-30" rx="5.2" ry="5.6" fill="#e8c9a3"/><circle cx="12.8" cy="-32" r="1.15" fill="#1a1008"/><path d="M11,-27 C13,-26 15,-27 16,-28" fill="none" stroke="#5a3a20" stroke-width=".9" stroke-linecap="round"/></g></g></g></g><g class="il-m2"><g class="mk2-x"><g class="mk2-y"><g class="mk2-f il-mk"><path d="M-8,-10 C-26,-8 -32,-28 -21,-36 C-16,-40 -12,-35 -15,-31" fill="none" stroke="#5c3f24" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-5" cy="-4" rx="4.4" ry="6.2" fill="#5c3f24"/><ellipse cx="0" cy="-15" rx="9.5" ry="11.5" fill="#7d5533"/><ellipse cx="2.5" cy="-13" rx="5.2" ry="7.4" fill="#d4ae84"/><path d="M5,-21 C10,-18 13,-14 14,-9" fill="none" stroke="#6b4527" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="7" cy="-3" rx="4.2" ry="5.8" fill="#6b4527"/><circle cx="8" cy="-31" r="7.8" fill="#7d5533"/><circle cx="2.5" cy="-32" r="3.2" fill="#d4ae84"/><ellipse cx="11.5" cy="-30" rx="5.2" ry="5.6" fill="#e8c9a3"/><circle cx="12.8" cy="-32" r="1.15" fill="#1a1008"/><path d="M11,-27 C13,-26 15,-27 16,-28" fill="none" stroke="#5a3a20" stroke-width=".9" stroke-linecap="round"/></g></g></g></g></g></g><path d="M0,372 C100,364 200,378 320,370 C440,362 560,376 680,368 C740,364 780,370 800,372 L800,450 L0,450Z" fill="url(#gGround)"/><g class="il-scroll il-s-ground"><g><g transform="translate(60,392)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.00)"/></g><g transform="translate(230,402)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(0.90)"/></g><g transform="translate(380,388)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(0.80)"/></g><g transform="translate(540,404)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.00)"/></g><g transform="translate(700,394)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(0.90)"/></g></g><g transform="translate(800,0)"><g transform="translate(60,392)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.00)"/></g><g transform="translate(230,402)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(0.90)"/></g><g transform="translate(380,388)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(0.80)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(0.80)"/></g><g transform="translate(540,404)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.00)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.00)"/></g><g transform="translate(700,394)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(0.90)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(0.90)"/></g></g></g><g transform="translate(110,172)">
+<ellipse cx="150" cy="230" rx="175" ry="9" fill="#000" opacity=".32"/>
+<g class="il-bobd">
+<g transform="translate(126,126)"><g class="il-leg il-B2"><path d="M-24,-8 C-34,20 -26,46 -12,66 C-8,76 -10,88 -18,98 L-14,104 L16,104 C22,104 22,98 16,94 L10,90 C8,74 16,56 24,38 C32,16 32,-4 22,-12 C8,-20 -18,-18 -24,-8Z" fill="url(#gTrexFar)"/></g></g>
+<g class="il-ttail"><path d="M74,92 C36,90 -22,108 -76,134 C-30,134 26,146 78,132Z" fill="url(#gTrex)"/><path d="M60,100 C20,106 -30,118 -64,130" fill="none" stroke="#3e4a22" stroke-opacity=".35" stroke-width="3"/></g>
+<path d="M70,94 C90,62 130,50 170,56 C196,60 214,52 232,36 C250,22 280,18 312,22 C332,24 346,34 348,48 L346,60 C330,58 312,60 296,64 C286,66 280,72 272,76 C262,92 252,108 238,128 C224,146 200,152 176,152 L108,152 C86,150 70,132 70,94Z" fill="url(#gTrex)"/>
+<path d="M96,140 C130,152 196,152 238,130 C230,146 204,153 176,153 L108,153Z" fill="#d6d09c" opacity=".9"/>
+<path d="M104,64 l6,26 M124,60 l6,28 M146,58 l6,26 M168,60 l6,24 M190,60 l5,20" stroke="#3b4720" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+<path d="M80,100 C84,80 100,66 124,60" fill="none" stroke="#9db062" stroke-opacity=".35" stroke-width="5"/>
+<g class="il-tarm"><path d="M236,96 C248,100 258,108 262,118" fill="none" stroke="#4d5c2a" stroke-width="8" stroke-linecap="round"/><path d="M262,118 l7,6 M262,118 l2,9" stroke="#f1ead2" stroke-width="2.4" stroke-linecap="round"/></g>
+<g transform="translate(152,128)"><g class="il-leg il-A2"><path d="M-24,-8 C-34,20 -26,46 -12,66 C-8,76 -10,88 -18,98 L-14,104 L16,104 C22,104 22,98 16,94 L10,90 C8,74 16,56 24,38 C32,16 32,-4 22,-12 C8,-20 -18,-18 -24,-8Z" fill="url(#gTrex)"/><path d="M-12,70 C-4,74 8,74 14,70" fill="none" stroke="#2f3a18" stroke-opacity=".3" stroke-width="2"/></g></g>
+<g class="il-thead">
+<path d="M304,61 l3,8 l3,-8z M314,61 l3,8 l3,-8z M324,60 l3,9 l3,-9z M334,60 l3,8 l3,-8z" fill="#f4efe0"/>
+<g class="il-jaw"><path d="M268,64 C292,66 322,66 344,62 L342,74 C322,88 296,92 272,86Z" fill="url(#gTrexJaw)"/><path d="M300,66 l3,-7 l3,7z M311,66 l3,-7 l3,7z M322,65 l3,-8 l3,8z M333,64 l3,-7 l3,7z" fill="#f4efe0"/></g>
+<path d="M270,70 C296,70 326,66 346,62" fill="none" stroke="#1f2610" stroke-width="1.2" opacity=".6"/>
+<circle cx="300" cy="37" r="4.6" fill="#e8b020"/><ellipse cx="300.6" cy="37" rx="1.3" ry="3.4" fill="#120d05"/>
+<path d="M288,30 C298,24 310,26 314,34" fill="none" stroke="#2c3616" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="338" cy="39" rx="3" ry="2" fill="#1f2610"/>
+</g>
+</g></g><g transform="translate(486,256)">
+<ellipse cx="140" cy="146" rx="125" ry="8" fill="#000" opacity=".32"/>
+<g class="il-bobd2">
+<g transform="translate(68,102)"><g class="il-leg il-A2"><path d="M-12,0 C-14,20 -12,34 -10,40 L-12,46 L14,46 L12,40 C10,32 12,16 12,0Z" fill="#5d6a4c"/></g></g>
+<g transform="translate(126,102)"><g class="il-leg il-B2"><path d="M-12,0 C-14,20 -12,34 -10,40 L-12,46 L14,46 L12,40 C10,32 12,16 12,0Z" fill="#5d6a4c"/></g></g>
+<g class="il-ttail2"><path d="M34,62 C14,64 -8,76 -24,94 C0,94 22,98 40,96Z" fill="url(#gTri)"/></g>
+<path d="M30,72 C30,40 70,26 112,28 C146,30 170,40 180,60 C186,76 176,100 154,106 L52,106 C38,102 30,90 30,72Z" fill="url(#gTri)"/>
+<path d="M48,104 C90,112 140,112 160,100 C156,108 150,108 140,108 L52,108Z" fill="#c9c597" opacity=".8"/>
+<path d="M62,40 l4,22 M82,36 l4,24 M104,34 l4,24 M126,36 l4,22" stroke="#3f4a31" stroke-width="4.5" stroke-linecap="round" opacity=".4"/>
+<g transform="translate(88,104)"><g class="il-leg il-B2"><path d="M-12,0 C-14,20 -12,34 -10,40 L-12,46 L14,46 L12,40 C10,32 12,16 12,0Z" fill="url(#gTri)"/></g></g>
+<g transform="translate(152,106)"><g class="il-leg il-A2"><path d="M-12,0 C-14,20 -12,34 -10,40 L-12,46 L14,46 L12,40 C10,32 12,16 12,0Z" fill="url(#gTri)"/></g></g>
+<g class="il-thead2">
+<ellipse cx="194" cy="58" rx="33" ry="38" fill="url(#gFrill)"/><circle cx="194.8" cy="16.0" r="5.4" fill="#e0a468"/><circle cx="209.8" cy="20.0" r="5.4" fill="#e0a468"/><circle cx="222.1" cy="30.6" r="5.4" fill="#e0a468"/><circle cx="229.5" cy="46.0" r="5.4" fill="#e0a468"/><circle cx="230.7" cy="63.4" r="5.4" fill="#e0a468"/><circle cx="225.5" cy="80.0" r="5.4" fill="#e0a468"/><circle cx="214.9" cy="92.6" r="5.4" fill="#e0a468"/><circle cx="200.7" cy="99.3" r="5.4" fill="#e0a468"/><circle cx="185.2" cy="98.8" r="5.4" fill="#e0a468"/><circle cx="171.3" cy="91.2" r="5.4" fill="#e0a468"/>
+<ellipse cx="194" cy="58" rx="22" ry="27" fill="none" stroke="#7a4a2a" stroke-opacity=".5" stroke-width="2"/>
+<path d="M200,52 C218,44 244,48 258,62 C264,70 262,80 252,84 C240,88 218,88 204,82Z" fill="url(#gTri)"/>
+<path d="M246,64 C258,60 270,66 272,74 C268,80 256,82 248,80Z" fill="#cdb682"/>
+<path d="M214,50 C222,34 236,22 250,12 C246,28 240,42 232,54Z" fill="url(#gHorn)"/>
+<path d="M226,58 C236,46 248,36 262,28 C256,40 250,52 242,62Z" fill="url(#gHorn)" opacity=".85"/>
+<path d="M252,64 L268,50 L262,70Z" fill="url(#gHorn)"/>
+<circle cx="222" cy="62" r="3.4" fill="#17110a"/><circle cx="223" cy="61" r=".9" fill="#fff"/>
+<path d="M214,80 C230,84 248,82 258,76" fill="none" stroke="#2a2f20" stroke-width="1.2" opacity=".6"/>
+</g>
+</g></g><g class="il-scroll il-s-fg"><g><g transform="translate(20,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.50)"/></g><g transform="translate(210,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.30)"/></g><g transform="translate(400,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.60)"/></g><g transform="translate(600,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.30)"/></g><g transform="translate(760,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.50)"/></g></g><g transform="translate(800,0)"><g transform="translate(20,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.50)"/></g><g transform="translate(210,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.30)"/></g><g transform="translate(400,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.60)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.60)"/></g><g transform="translate(600,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.30)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.30)"/></g><g transform="translate(760,452)"><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-170) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-135) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#48a24e" transform="rotate(-100) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#3b8a42" transform="rotate(-70) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#2c6e34" transform="rotate(-40) scale(1.50)"/><path d="M0,0 C8,-14 24,-22 44,-20 C28,-12 12,-6 0,0Z" fill="#245c2c" transform="rotate(-10) scale(1.50)"/></g></g></g><g transform="translate(0,432)"><g class="il-chase-m"><g class="il-mouse"><g class="il-mb">
+<path class="il-mtail" d="M-9,-5 C-20,-4 -22,-14 -30,-12" fill="none" stroke="#e9a9a0" stroke-width="1.8" stroke-linecap="round"/>
+<g transform="translate(-3,-1)"><g class="il-leg il-A5"><rect x="-1.4" y="0" width="2.8" height="5" rx="1.2" fill="#6f747c"/></g></g>
+<g transform="translate(4,-1)"><g class="il-leg il-B5"><rect x="-1.4" y="0" width="2.8" height="5" rx="1.2" fill="#6f747c"/></g></g>
+<ellipse cx="0" cy="-6" rx="10" ry="6" fill="#8c9199"/><ellipse cx="2" cy="-3" rx="7" ry="3" fill="#cfd2d6"/>
+<path d="M8,-9 L18,-5.5 L8,-2.5Z" fill="#9aa0a8"/><circle cx="17.6" cy="-5.6" r="1.2" fill="#e58f8f"/><circle cx="12" cy="-6.5" r="1.1" fill="#111"/>
+<circle cx="6" cy="-11" r="3.6" fill="#b8bcc2"/><circle cx="6" cy="-11" r="2" fill="#f0b8b8"/>
+</g></g></g><g class="il-chase-c"><g class="il-cat"><g class="il-catb">
+<g transform="translate(-14,-2)"><g class="il-leg il-A4"><rect x="-3.5" y="0" width="7" height="14" rx="3" fill="#b9651d"/></g></g>
+<g transform="translate(14,-2)"><g class="il-leg il-B4"><rect x="-3.5" y="0" width="7" height="14" rx="3" fill="#b9651d"/></g></g>
+<path class="il-ctail" d="M-24,-12 C-40,-14 -44,-34 -34,-40" fill="none" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="0" cy="-12" rx="26" ry="11" fill="#e0912f"/><path d="M-12,-22 l3,10 M-3,-23 l3,11 M7,-22 l2,10 M-20,-20 l2,8" stroke="#8a4a12" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="2" cy="-6" rx="17" ry="5" fill="#f4d9a8"/>
+<g transform="translate(-12,-2)"><g class="il-leg il-B4"><rect x="-3.5" y="0" width="7" height="14" rx="3" fill="#e0912f"/></g></g>
+<g transform="translate(18,-2)"><g class="il-leg il-A4"><rect x="-3.5" y="0" width="7" height="14" rx="3" fill="#e0912f"/></g></g>
+<g transform="translate(24,-18)"><circle cx="0" cy="0" r="10" fill="#e0912f"/><path d="M-8,-5 L-7,-17 L-1,-9Z M2,-9 L7,-17 L9,-4Z" fill="#e0912f"/><path d="M-6,-6 L-6,-13 L-2,-8Z M3,-8 L6,-13 L7,-6Z" fill="#f2a8a0"/><ellipse cx="3" cy="3" rx="6" ry="4.6" fill="#f4d9a8"/><circle cx="4" cy="-3" r="2" fill="#8ecb3a"/><ellipse cx="4.2" cy="-3" rx=".6" ry="1.7" fill="#111"/><path d="M10,2 l-1,2" stroke="#d96b6b" stroke-width="2" stroke-linecap="round"/><path d="M7,3 l11,-3 M7,4 l11,2" stroke="#fff" stroke-width=".8" opacity=".8"/></g>
+</g></g></g></g><g transform="translate(0,46)"><g class="il-p1"><g class="il-pbob"><g transform="scale(1.15)" opacity="1">
+<g class="il-pw il-pw2"><path d="M2,-3 C-22,-40 -62,-54 -100,-44 C-72,-34 -52,-22 -34,-2Z" fill="#4f3a2c"/></g>
+<path d="M-14,0 L-36,4 L-14,4Z" fill="#6b4c37"/><ellipse cx="0" cy="0" rx="16" ry="6.4" fill="#8a6a50"/><path d="M12,-3 L50,-6 L14,3Z" fill="#9a7a5e"/><path d="M8,-4 C0,-10 -10,-15 -22,-15 C-12,-8 -4,-2 6,0Z" fill="#c4553b"/><circle cx="16" cy="-3" r="1.4" fill="#111"/><path d="M-2,5 l-2,9 M4,5 l1,8" stroke="#5a4130" stroke-width="1.6" stroke-linecap="round"/>
+<g class="il-pw"><path d="M2,-3 C-22,-40 -62,-54 -100,-44 C-72,-34 -52,-22 -34,-2Z" fill="#a07c58"/><path d="M2,-3 L-80,-46 M0,-3 L-60,-38 M0,-3 L-44,-24" stroke="#6b4c37" stroke-width="1.2" opacity=".7" fill="none"/></g>
+</g></g></g></g><g class="il-df1"><g class="il-dfb"><path d="M0,0 L-20,1" stroke="#2c8a6a" stroke-width="2.6" stroke-linecap="round"/><circle cx="2" cy="0" r="2.8" fill="#2c8a6a"/><g class="il-dw"><ellipse cx="-5" cy="-3" rx="12" ry="3" fill="#dff6ff" opacity=".65" transform="rotate(-14 -5 -3)"/><ellipse cx="-8" cy="-3" rx="11" ry="2.8" fill="#dff6ff" opacity=".5" transform="rotate(-26 -8 -3)"/></g></g></g><g class="il-df2"><g class="il-dfb"><path d="M0,0 L-20,1" stroke="#c0422e" stroke-width="2.6" stroke-linecap="round"/><circle cx="2" cy="0" r="2.8" fill="#c0422e"/><g class="il-dw"><ellipse cx="-5" cy="-3" rx="12" ry="3" fill="#dff6ff" opacity=".65" transform="rotate(-14 -5 -3)"/><ellipse cx="-8" cy="-3" rx="11" ry="2.8" fill="#dff6ff" opacity=".5" transform="rotate(-26 -8 -3)"/></g></g></g><g fill="#ffb347"><circle class="il-ff" cx="640" cy="230" r="2"/><circle class="il-ff il-d1" cx="700" cy="170" r="1.8"/><circle class="il-ff il-d2" cx="760" cy="210" r="1.6"/></g><g fill="#ffe9a0"><circle class="il-ff il-d1" cx="110" cy="320" r="1.8"/><circle class="il-ff il-d2" cx="290" cy="300" r="1.6"/></g></g><rect width="800" height="450" fill="url(#gVig)"/></svg>
+<div class="il-top"><div class="il-l1" id="ilL1"></div><div class="il-l2" id="ilL2"></div></div>
+<div class="il-bottom"><div class="il-msg" id="ilMsg"></div><div class="il-bar"><i id="ilBar"></i></div><div class="il-skip">Tap anywhere to skip</div></div>
+</div>
+<script>
+var _ilDone=true,_ilTick=null,_ilTimer=null,_ilFit=null;
+function showIntroLoader(ms){
+  var el=document.getElementById("introLoader"); if(!el||!_ilDone) return;
+  _ilDone=false; ms=ms||6500;
+  var svg=document.getElementById("ilSvg"),bar=document.getElementById("ilBar"),msg=document.getElementById("ilMsg"),l1=document.getElementById("ilL1"),l2=document.getElementById("ilL2");
+  var step=ms>5000?55:34,t0=Date.now();
+  function type(box,text,start,extra){
+    box.innerHTML=""; var i=0;
+    text.split(" ").forEach(function(word,wi,arr){
+      var w=document.createElement("span"); w.className="il-w";
+      for(var k=0;k<word.length;k++){ var c=document.createElement("span"); c.className="il-ch"; c.textContent=word[k]; c.style.animationDelay=(start+(i++)*step)+"ms"; w.appendChild(c); }
+      box.appendChild(w); if(wi<arr.length-1){ box.appendChild(document.createTextNode(" ")); i++; }
+    });
+    return start+i*step;
+  }
+  var end1=type(l1,"Welcome to USCD DAV Public School",300);
+  var end2=type(l2,"Class 10 · Jurassic Park 🦖",end1+250);
+  l2.classList.remove("il-glow"); setTimeout(function(){ l2.classList.add("il-glow"); },end2+200);
+  var msgs=["Waking up the dinosaurs…","The T-Rex is warming up its roar…","Monkeys are swinging through the trees…","A cat is chasing a very quick mouse…","Welcome to Jurassic Park!"];
+  msg.textContent=msgs[0]; bar.style.width="0%";
+  _ilFit=function(){
+    var w=window.innerWidth,h=window.innerHeight;
+    svg.style.animation="none"; svg.style.transform="";
+    if(w/h>=1.2){
+      svg.setAttribute("preserveAspectRatio","xMidYMid slice"); svg.style.left="0"; svg.style.top="0"; svg.style.bottom="auto"; svg.style.width="100%"; svg.style.height="100%";
+    }else{
+      var hh=h*0.72,ww=hh*800/450;
+      svg.setAttribute("preserveAspectRatio","xMidYMid meet"); svg.style.left="0"; svg.style.top="auto"; svg.style.bottom="0"; svg.style.width=ww+"px"; svg.style.height=hh+"px";
+      el.style.setProperty("--pan",(-(ww-w))+"px"); void svg.offsetWidth;
+      svg.style.animation="il-pan "+Math.max(1000,ms-300)+"ms ease-in-out forwards";
+    }
+  };
+  el.classList.remove("il-out"); el.classList.add("il-on");
+  _ilFit(); window.addEventListener("resize",_ilFit);
+  _ilTick=setInterval(function(){
+    var p=Math.min(100,Math.round((Date.now()-t0)/ms*100));
+    bar.style.width=p+"%"; msg.textContent=msgs[Math.min(msgs.length-1,Math.floor(p/20))];
+  },200);
+  function finish(){
+    if(_ilDone&&!el.classList.contains("il-on")) return;
+    clearInterval(_ilTick); clearTimeout(_ilTimer); bar.style.width="100%";
+    window.removeEventListener("resize",_ilFit);
+    el.classList.add("il-out"); el.onclick=null;
+    setTimeout(function(){ el.classList.remove("il-on"); el.classList.remove("il-out"); _ilDone=true; },750);
+  }
+  _ilTimer=setTimeout(finish,ms); el.onclick=finish;
+}
+</script>
+
 
 <!-- AUTH SCREEN -->
 <div class="screen active" id="authScreen">
@@ -1279,7 +1552,10 @@ html,body{font-family:'Sora','DM Sans',sans-serif}
         <div class="icon-btn" onclick="nav(document.querySelector('[data-page=notices]'))">🔔<div class="notif-dot" id="notifDot" style="display:none;"></div></div>
         <div class="icon-btn" id="notifEnableBtn" title="Enable Notifications" style="display:none;font-size:15px;" onclick="userRequestNotifPermission()">🔕</div>
         <div class="icon-btn" id="pwaInstallBtn" title="Install App" style="display:none;font-size:15px;" onclick="triggerPWAInstall()">📲</div>
+        <div class="icon-btn" id="voiceBtn" title="Voice" style="font-size:15px;" onclick="toggleVoice()">🔊</div>
         <div class="icon-btn" id="appSyncBtn" title="Sync" style="font-size:12px;" onclick="forceSyncFromFirebase()">☁️</div>
+        <div class="icon-btn perm-student" id="studentPassBtn" title="Change my password" style="display:none;font-size:14px;" onclick="openStudentPassModal()">🔑</div>
+        <div class="icon-btn perm-ct" id="ctPassBtn" title="Change Class Teacher password (Admin only)" style="display:none;font-size:14px;" onclick="openCtPassModal()">🔑</div>
         <div class="icon-btn perm-ct" id="backupBtn" title="Backup / Export Class Data" style="display:none;font-size:14px;" onclick="openBackupModal()">💾</div>
       </div>
     </div>
@@ -1501,6 +1777,16 @@ html,body{font-family:'Sora','DM Sans',sans-serif}
       <!-- ATTENDANCE VIEW -->
       <div class="page" id="page-attendance">
         <div class="hero" style="padding:20px 26px;margin-bottom:18px;"><div class="hero-label">Tracking</div><div class="hero-h" style="font-size:22px;">Attendance <span>Record</span></div></div>
+        <div class="card" id="attLookupCard" style="margin-bottom:14px;">
+          <div class="card-title">🔎 Search by Date</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+            <div><label class="form-label">Date</label><input class="form-input" type="date" id="attLkDate" style="max-width:170px;" onchange="renderAttView()"></div>
+            <div><label class="form-label">From</label><input class="form-input" type="date" id="attLkFrom" style="max-width:170px;" onchange="renderAttView()"></div>
+            <div><label class="form-label">To</label><input class="form-input" type="date" id="attLkTo" style="max-width:170px;" onchange="renderAttView()"></div>
+            <button class="btn btn-outline btn-sm" onclick="clearAttLookup()">✕ Clear</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;">Pick a single date to see that day, or From / To to see a period. Leave empty to see everything.</div>
+        </div>
         <div id="attViewContent"></div>
       </div>
 
@@ -1735,12 +2021,21 @@ html,body{font-family:'Sora','DM Sans',sans-serif}
         </div>
         <div class="card" style="margin-top:2px;">
           <div class="card-title">👥 Student Roll Call</div>
+          <div id="attDateStatus" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
           <div id="studentRollCall"></div>
           <button class="btn btn-gold" style="margin-top:14px;width:100%;" onclick="saveStudentAttendance()">💾 Save Attendance</button>
         </div>
         <div class="card" style="margin-top:13px;">
           <div class="card-title">📊 Attendance History</div>
-          <div style="margin-bottom:10px;"><select class="form-select" id="attHistStudent" style="max-width:200px;" onchange="renderAttHistory()"><option value="">— All Students —</option></select></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px;">
+            <div><label class="form-label">Student</label><select class="form-select" id="attHistStudent" style="max-width:200px;" onchange="renderAttHistory()"><option value="">— All Students —</option></select></div>
+            <div><label class="form-label">Date</label><input class="form-input" type="date" id="attHistDate" style="max-width:165px;" onchange="renderAttHistory()"></div>
+            <div><label class="form-label">From</label><input class="form-input" type="date" id="attHistFrom" style="max-width:165px;" onchange="renderAttHistory()"></div>
+            <div><label class="form-label">To</label><input class="form-input" type="date" id="attHistTo" style="max-width:165px;" onchange="renderAttHistory()"></div>
+            <div><label class="form-label">Status</label><select class="form-select" id="attHistStatus" style="max-width:130px;" onchange="renderAttHistory()"><option value="">Any</option><option value="present">Present</option><option value="absent">Absent</option><option value="holiday">Holiday</option></select></div>
+            <button class="btn btn-outline btn-sm" onclick="clearAttHistFilters()">✕ Clear</button>
+          </div>
+          <div id="attHistInfo" style="font-size:11px;color:var(--muted);margin-bottom:10px;"></div>
           <div id="attLog"></div>
         </div>
       </div>
@@ -2490,12 +2785,66 @@ html,body{font-family:'Sora','DM Sans',sans-serif}
   </div>
 </div>
 
+<!-- Student: change my own password -->
+<div class="modal-overlay" id="studentPassModal">
+  <div class="modal-box">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:4px;">🔑 Change My Password</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5;">Don't share your password with anyone. If you forget it, ask the Admin to reset it.</div>
+    <div class="auth-err" id="spwErr" style="margin-bottom:10px;"></div>
+    <div class="form-group"><label class="form-label">Current Password</label><div style="position:relative;"><input class="form-input" type="password" id="spwOld" placeholder="Current password" style="padding-right:40px;" autocomplete="off"><button type="button" onclick="togglePassVis('spwOld','spwEye1')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="spwEye1">👁️</button></div></div>
+    <div class="form-group"><label class="form-label">New Password</label><div style="position:relative;"><input class="form-input" type="password" id="spwNew" placeholder="Min 6 characters" style="padding-right:40px;" autocomplete="off"><button type="button" onclick="togglePassVis('spwNew','spwEye2')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="spwEye2">👁️</button></div></div>
+    <div class="form-group"><label class="form-label">Confirm New Password</label><div style="position:relative;"><input class="form-input" type="password" id="spwNew2" placeholder="Re-enter new password" style="padding-right:40px;" autocomplete="off"><button type="button" onclick="togglePassVis('spwNew2','spwEye3')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="spwEye3">👁️</button></div></div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeModal('studentPassModal')">Cancel</button>
+      <button class="btn btn-gold" style="flex:1;" onclick="submitStudentPass()">🔑 Change Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin: reset a student's password -->
+<div class="modal-overlay" id="studentResetModal">
+  <div class="modal-box">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:4px;">♻️ Reset Student Password</div>
+    <div style="font-size:13px;margin-bottom:12px;" id="srName"></div>
+    <input type="hidden" id="srSid">
+    <div class="auth-err" id="srErr" style="margin-bottom:10px;"></div>
+    <div class="form-group"><label class="form-label">New Password for Student</label><div style="display:flex;gap:8px;"><input class="form-input" type="text" id="srNew" placeholder="Min 6 characters" autocomplete="off" style="flex:1;"><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('srNew').value=_genPw()">🎲 Generate</button></div></div>
+    <div class="form-group"><label class="form-label">Your Admin Password (to confirm)</label><div style="position:relative;"><input class="form-input" type="password" id="srAdmin" placeholder="Your admin password" style="padding-right:40px;" autocomplete="off"><button type="button" onclick="togglePassVis('srAdmin','srEye')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="srEye">👁️</button></div></div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeModal('studentResetModal')">Cancel</button>
+      <button class="btn btn-gold" style="flex:1;" onclick="submitStudentReset()">♻️ Reset Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Class Teacher Password Modal -->
+<div class="modal-overlay" id="ctPassModal">
+  <div class="modal-box">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:4px;">🔑 Change Class Teacher Password</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5;">Only the Admin can change the Class Teacher's sign-in password. Confirm with your own Admin password, then set the new one and tell the Class Teacher.</div>
+    <div class="auth-err" id="ctPwErr" style="margin-bottom:10px;"></div>
+    <div class="form-group"><label class="form-label">Your Admin Password</label><div style="position:relative;"><input class="form-input" type="password" id="ctPwOld" placeholder="Your admin (student) password" style="padding-right:40px;" autocomplete="off"><button type="button" onclick="togglePassVis('ctPwOld','ctPwEye1')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="ctPwEye1">👁️</button></div></div>
+    <div class="form-group"><label class="form-label">New Password</label><div style="position:relative;"><input class="form-input" type="password" id="ctPwNew" placeholder="Min 8 characters" style="padding-right:40px;" autocomplete="off" oninput="ctPwMeter()"><button type="button" onclick="togglePassVis('ctPwNew','ctPwEye2')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="ctPwEye2">👁️</button></div><div id="ctPwStrength" style="font-size:11px;margin-top:5px;min-height:14px;"></div></div>
+    <div class="form-group"><label class="form-label">Confirm New Password</label><div style="position:relative;"><input class="form-input" type="password" id="ctPwNew2" placeholder="Re-enter new password" style="padding-right:40px;" autocomplete="off"><button type="button" onclick="togglePassVis('ctPwNew2','ctPwEye3')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:4px;" id="ctPwEye3">👁️</button></div></div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeModal('ctPassModal')">Cancel</button>
+      <button class="btn btn-gold" style="flex:1;" onclick="submitCtPass()">🔑 Change Password</button>
+    </div>
+  </div>
+</div>
+
 <!-- Edit Attendance Day Modal -->
 <div class="modal-overlay" id="editAttModal">
   <div class="modal-box">
     <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:4px;">✏️ Edit Attendance</div>
     <div style="font-size:12px;color:var(--muted);margin-bottom:16px;" id="editAttDateLabel"></div>
     <input type="hidden" id="editAttDate">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <input class="form-input" id="editAttSearch" placeholder="🔍 Search name / roll" oninput="filterEditAtt()" style="flex:1;min-width:140px;" autocomplete="off">
+      <button class="btn btn-sm" style="background:rgba(61,186,126,.18);color:#3dba7e;border:1px solid rgba(61,186,126,.3);" onclick="setAllEditAtt('present')">All P</button>
+      <button class="btn btn-sm" style="background:rgba(224,85,85,.15);color:#e05555;border:1px solid rgba(224,85,85,.25);" onclick="setAllEditAtt('absent')">All A</button>
+      <button class="btn btn-sm btn-outline" onclick="setAllEditAtt('holiday')">All H</button>
+    </div>
     <div id="editAttGrid" style="max-height:340px;overflow-y:auto;display:grid;gap:7px;"></div>
     <div style="display:flex;gap:10px;margin-top:16px;">
       <button class="btn btn-outline" style="flex:1;" onclick="closeModal('editAttModal')">Cancel</button>
@@ -2962,7 +3311,7 @@ function _processDavxSnapshot(snap){
     // map) rather than id-keyed arrays, so they belong here too: without this, a device
     // would only ever pick up their very first value and silently stop syncing further
     // changes made from another device for the rest of its life (a real bug, now fixed).
-    const ATOMIC_KEYS=new Set(["timetable","studentAttendance","registrationOpen","roleSignatures","adminAccount"]);
+    const ATOMIC_KEYS=new Set(["timetable","studentAttendance","registrationOpen","roleSignatures","adminAccount","staffCreds"]);
     Object.keys(remote).forEach(k=>{
       const local=_memCache[k];
       if(ATOMIC_KEYS.has(k)){
@@ -3065,7 +3414,7 @@ function forceSyncFromFirebase() {
     if (remote) {
       // ✅ Replace each array key with remote version, filtered through tombstones
       const arrayKeys = ["files", "students", "notices", "results", "gallery", "copySessions", "studentNotifications", "ct_notifications", "homework", "complaints", "duties", "leaveApplications", "polls", "examSchedules", "feeRecords", "auditLog", "studentOfMonth", "studentPhotos"];
-      const atomicKeys = ["timetable", "studentAttendance", "registrationOpen", "roleSignatures"];
+      const atomicKeys = ["timetable", "studentAttendance", "registrationOpen", "roleSignatures", "staffCreds"];
 
       arrayKeys.forEach(key => {
         if (remote[key] !== undefined) {
@@ -3495,8 +3844,201 @@ async function removeAvatarForStudent(){
   showToast("🗑️ Photo removed");
 }
 const FIXED=
-{classteacher:{pass:"classpass2026",name:"Class Teacher",role:"classteacher",avatar:"CT"},
+{classteacher:{pass:"classpass2026",name:"Ajit Kumar Singh",role:"classteacher",avatar:"AS"},
 teacher:{pass:"teach@dav18",name:"Subject Teacher",role:"teacher",avatar:"ST"}};
+
+// ═══════════════════════════════════════════
+// CHANGEABLE CLASS TEACHER PASSWORD
+// FIXED.classteacher.pass stays as the first-time default. Once the Class Teacher changes it,
+// only a salted hash is stored (key "staffCreds", synced like other settings) and the default
+// stops working. The hash is plain JS so login can stay synchronous.
+// ═══════════════════════════════════════════
+function _ror32(n,b){ return (n>>>b)|(n<<(32-b)); }
+const _SHA_K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function _sha256Hex(msg){
+  const utf=unescape(encodeURIComponent(String(msg))),b=[]; let i;
+  for(i=0;i<utf.length;i++) b.push(utf.charCodeAt(i));
+  const bits=b.length*8; b.push(0x80); while(b.length%64!==56) b.push(0);
+  const hi=Math.floor(bits/4294967296),lo=bits>>>0;
+  b.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],w=new Array(64);
+  for(let o=0;o<b.length;o+=64){
+    for(i=0;i<16;i++) w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+    for(i=16;i<64;i++){ const s0=_ror32(w[i-15],7)^_ror32(w[i-15],18)^(w[i-15]>>>3),s1=_ror32(w[i-2],17)^_ror32(w[i-2],19)^(w[i-2]>>>10); w[i]=(w[i-16]+s0+w[i-7]+s1)|0; }
+    let a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      const S1=_ror32(e,6)^_ror32(e,11)^_ror32(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+_SHA_K[i]+w[i])|0,S0=_ror32(a,2)^_ror32(a,13)^_ror32(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(x=>("00000000"+(x>>>0).toString(16)).slice(-8)).join("");
+}
+function _staffHash(salt,pass){ let h=_sha256Hex(salt+":"+pass); for(let i=0;i<2000;i++) h=_sha256Hex(h+salt); return h; }
+function _newSalt(){ try{ const a=new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a,x=>("0"+x.toString(16)).slice(-2)).join(""); }catch(e){ return Math.random().toString(16).slice(2)+Date.now().toString(16); } }
+function _staffPassOk(role,pass){
+  const o=(DB.get("staffCreds")||{})[role];
+  if(o&&o.hash&&o.salt) return _staffHash(o.salt,pass)===o.hash;
+  const c=FIXED[role]; return !!c&&pass===c.pass;
+}
+// ═══════════════════════════════════════════
+// STUDENT PASSWORDS: students change their own, the Admin can reset any student's
+// ═══════════════════════════════════════════
+function _genPw(){ const ch="abcdefghjkmnpqrstuvwxyz23456789"; let s=""; try{ const a=new Uint8Array(8); crypto.getRandomValues(a); a.forEach(x=>{ s+=ch[x%ch.length]; }); }catch(e){ for(let i=0;i<8;i++) s+=ch[Math.floor(Math.random()*ch.length)]; } return s; }
+let _spw={fails:0,lockUntil:0},_srw={fails:0,lockUntil:0};
+function _pwClear(ids,errId){ ids.forEach(id=>{ const e=document.getElementById(id); if(e){ e.value=""; if(e.type==="text"&&id!=="srNew") e.type="password"; } }); const er=document.getElementById(errId); if(er){ er.textContent=""; er.classList.remove("show"); } }
+function openStudentPassModal(){
+  if(!currentUser||currentUser.role!=="student"){ showToast("❌ Only students can use this"); return; }
+  _pwClear(["spwOld","spwNew","spwNew2"],"spwErr");
+  ["spwEye1","spwEye2","spwEye3"].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent="👁️"; });
+  openModal("studentPassModal");
+  setTimeout(()=>{ const e=document.getElementById("spwOld"); if(e) e.focus(); },60);
+}
+function submitStudentPass(){
+  const errEl=document.getElementById("spwErr"),fail=m=>{ errEl.textContent=m; errEl.classList.add("show"); };
+  errEl.classList.remove("show");
+  if(!currentUser||currentUser.role!=="student"){ fail("❌ Only students can change their own password here."); return; }
+  const now=Date.now(); if(now<_spw.lockUntil){ fail("🔒 Too many wrong attempts. Try again in "+Math.ceil((_spw.lockUntil-now)/1000)+"s."); return; }
+  const v=id=>document.getElementById(id).value,o=v("spwOld"),n=v("spwNew"),n2=v("spwNew2");
+  if(!o||!n||!n2){ fail("❌ Please fill in all three fields."); return; }
+  const sts=DB.get("students")||[],idx=sts.findIndex(x=>x.id===currentUser.id);
+  if(idx<0){ fail("❌ Your account could not be found."); return; }
+  if(sts[idx].pass!==o){
+    _spw.fails++;
+    if(_spw.fails>=5){ _spw.fails=0; _spw.lockUntil=now+60000; fail("🔒 Too many wrong attempts. Locked for 60 seconds."); } else fail("❌ Current password is incorrect.");
+    return;
+  }
+  if(n.length<6){ fail("❌ New password must be at least 6 characters."); return; }
+  if(n===o){ fail("❌ New password must be different from the current one."); return; }
+  if(n!==n2){ fail("❌ New passwords do not match."); return; }
+  _spw.fails=0;
+  sts[idx].pass=n; sts[idx].passChangedOn=Date.now();
+  DB.set("students",sts);
+  try{ logAudit("Account","edit","Student password: "+sts[idx].name,null,"Changed by the student"); }catch(e){}
+  closeModal("studentPassModal");
+  showToast("✅ Password changed");
+}
+function openStudentPwReset(sid){
+  if(!currentUser||!currentUser.isAdmin||!_admValid()){ showToast("❌ Only the Admin can reset passwords"); return; }
+  const s=(DB.get("students")||[]).find(x=>x.id===sid); if(!s) return;
+  _pwClear(["srNew","srAdmin"],"srErr");
+  document.getElementById("srSid").value=sid;
+  document.getElementById("srName").textContent=s.roll+". "+s.name+" (Adm: "+s.admNo+")";
+  const e=document.getElementById("srEye"); if(e) e.textContent="👁️";
+  openModal("studentResetModal");
+  setTimeout(()=>{ const x=document.getElementById("srNew"); if(x) x.focus(); },60);
+}
+function submitStudentReset(){
+  const errEl=document.getElementById("srErr"),fail=m=>{ errEl.textContent=m; errEl.classList.add("show"); };
+  errEl.classList.remove("show");
+  if(!currentUser||!currentUser.isAdmin||!_admValid()){ fail("❌ Only the Admin can reset passwords."); return; }
+  const now=Date.now(); if(now<_srw.lockUntil){ fail("🔒 Too many wrong attempts. Try again in "+Math.ceil((_srw.lockUntil-now)/1000)+"s."); return; }
+  const sid=document.getElementById("srSid").value,n=document.getElementById("srNew").value.trim(),a=document.getElementById("srAdmin").value;
+  if(!n||!a){ fail("❌ Enter the new password and your admin password."); return; }
+  const sts=DB.get("students")||[],me=sts.find(x=>x.id===currentUser.id),idx=sts.findIndex(x=>x.id===sid);
+  if(idx<0){ fail("❌ Student not found."); return; }
+  if(!me||me.pass!==a){
+    _srw.fails++;
+    if(_srw.fails>=5){ _srw.fails=0; _srw.lockUntil=now+60000; fail("🔒 Too many wrong attempts. Locked for 60 seconds."); } else fail("❌ Your admin password is incorrect.");
+    return;
+  }
+  if(n.length<6){ fail("❌ New password must be at least 6 characters."); return; }
+  _srw.fails=0;
+  sts[idx].pass=n; sts[idx].passChangedOn=Date.now();
+  DB.set("students",sts);
+  try{ logAudit("Account","edit","Student password: "+sts[idx].name,null,"Reset by Admin"); }catch(e){}
+  closeModal("studentResetModal");
+  showToast("✅ Password reset for "+sts[idx].name);
+  try{ setAdminTab("pw",true); }catch(e){}
+}
+// ═══════════════════════════════════════════
+// VOICE: the site speaks a welcome after sign-in (browser text-to-speech, free, no server).
+// Browsers only allow speech after a tap/click, so on an auto-login the greeting waits for the first tap.
+// ═══════════════════════════════════════════
+const CT_NAME="Ajit Kumar Singh";
+let _voiceOn=true; try{ _voiceOn=localStorage.getItem("davx_voice")!=="off"; }catch(e){}
+let _pendingSpeech=null;
+function _pickVoice(){ try{ const v=speechSynthesis.getVoices()||[]; return v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; }catch(e){ return null; } }
+function speakText(txt,opts){
+  opts=opts||{};
+  if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance) return false;
+  if(!_voiceOn&&!opts.force) return false;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt); u.lang="en-IN"; u.rate=0.95; u.pitch=1; u.volume=1;
+    const v=_pickVoice(); if(v) u.voice=v;
+    u.onerror=function(e){ if(e&&e.error==="not-allowed"&&!opts.retried){ _pendingSpeech=txt; _armSpeechOnTouch(); } };
+    speechSynthesis.speak(u); return true;
+  }catch(e){ return false; }
+}
+function _armSpeechOnTouch(){
+  if(_armSpeechOnTouch.on) return; _armSpeechOnTouch.on=true;
+  const go=function(){ document.removeEventListener("pointerdown",go,true); document.removeEventListener("keydown",go,true); _armSpeechOnTouch.on=false; const t=_pendingSpeech; _pendingSpeech=null; if(t) speakText(t,{retried:true}); };
+  document.addEventListener("pointerdown",go,true); document.addEventListener("keydown",go,true);
+}
+function _welcomeText(u,back){
+  const h=new Date().getHours(),part=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  const first=String(u.name||"").split(" ")[0]||"",school="U S C D D A V Public School, Class 10 S B S",wb=back?"Welcome back":"Welcome";
+  if(u.isAdmin) return part+" "+first+". "+wb+", Admin. Everything is ready for your class.";
+  if(u.role==="classteacher") return part+", "+CT_NAME+" sir. "+wb+" to the "+school+" portal.";
+  if(u.role==="teacher") return part+" sir. "+wb+" to the "+school+" portal.";
+  return part+" "+first+". "+wb+" to the "+school+" portal. Your class teacher is "+CT_NAME+" sir. Have a great day of learning.";
+}
+function _speakWelcome(u,back){ if(u) speakText(_welcomeText(u,back)); }
+function _voiceBtnRefresh(){
+  const b=document.getElementById("voiceBtn"); if(!b) return;
+  if(!("speechSynthesis" in window)){ b.style.display="none"; return; }
+  b.textContent=_voiceOn?"🔊":"🔇"; b.title=_voiceOn?"Voice is on — tap to mute":"Voice is off — tap to turn on";
+}
+function toggleVoice(){
+  _voiceOn=!_voiceOn; try{ localStorage.setItem("davx_voice",_voiceOn?"on":"off"); }catch(e){}
+  _voiceBtnRefresh();
+  if(_voiceOn) speakText("Voice is on.",{force:true}); else { try{ speechSynthesis.cancel(); }catch(e){} }
+  showToast(_voiceOn?"🔊 Voice on":"🔇 Voice off");
+}
+let _ctPw={fails:0,lockUntil:0};
+function openCtPassModal(){
+  if(!currentUser||!currentUser.isAdmin){ showToast("❌ Only the Admin can change the Class Teacher password"); return; }
+  ["ctPwOld","ctPwNew","ctPwNew2"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.value=""; e.type="password"; } });
+  ["ctPwEye1","ctPwEye2","ctPwEye3"].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent="👁️"; });
+  const er=document.getElementById("ctPwErr"); if(er){ er.textContent=""; er.classList.remove("show"); }
+  ctPwMeter();
+  openModal("ctPassModal");
+  setTimeout(()=>{ const e=document.getElementById("ctPwOld"); if(e) e.focus(); },60);
+}
+function ctPwMeter(){
+  const el=document.getElementById("ctPwStrength"),p=(document.getElementById("ctPwNew")||{}).value||""; if(!el) return;
+  if(!p){ el.textContent=""; return; }
+  let s=0; if(p.length>=8)s++; if(p.length>=12)s++; if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++; if(/\d/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++;
+  const lv=s<=2?["Weak","#e05555"]:s<=3?["Okay","var(--gold)"]:["Strong","#3dba7e"];
+  el.innerHTML=`<span style="color:${lv[1]};font-weight:600;">${lv[0]}</span>`;
+}
+function submitCtPass(){
+  const errEl=document.getElementById("ctPwErr"),fail=m=>{ errEl.textContent=m; errEl.classList.add("show"); };
+  errEl.classList.remove("show");
+  if(!currentUser||!currentUser.isAdmin){ fail("❌ Only the Admin can change this password."); return; }
+  const now=Date.now(); if(now<_ctPw.lockUntil){ fail("🔒 Too many wrong attempts. Try again in "+Math.ceil((_ctPw.lockUntil-now)/1000)+"s."); return; }
+  const v=id=>document.getElementById(id).value,o=v("ctPwOld"),n=v("ctPwNew"),n2=v("ctPwNew2");
+  if(!o||!n||!n2){ fail("❌ Please fill in all three fields."); return; }
+  const me=(DB.get("students")||[]).find(x=>x.id===currentUser.id);
+  if(!me||me.pass!==o){
+    _ctPw.fails++;
+    if(_ctPw.fails>=5){ _ctPw.fails=0; _ctPw.lockUntil=now+60000; fail("🔒 Too many wrong attempts. Locked for 60 seconds."); }
+    else fail("❌ Your admin password is incorrect.");
+    return;
+  }
+  if(n.length<8){ fail("❌ New password must be at least 8 characters."); return; }
+  if(n===o){ fail("❌ Don't reuse your own admin password for the Class Teacher."); return; }
+  if(n!==n2){ fail("❌ New passwords do not match."); return; }
+  _ctPw.fails=0;
+  const salt=_newSalt(),creds=Object.assign({},DB.get("staffCreds")||{});
+  creds.classteacher={salt:salt,hash:_staffHash(salt,n),changedOn:Date.now(),changedBy:currentUser.name};
+  DB.set("staffCreds",creds);
+  logAudit("Account","edit","Class Teacher password",null,"Password changed by Admin");
+  closeModal("ctPassModal");
+  showToast("✅ Class Teacher password changed");
+}
+
 // ═══════════════════════════════════════════
 // STEP-UP RE-VERIFICATION (password re-check before high-risk edits)
 // Applies only to shared-password staff roles: classteacher / teacher / monitor.
@@ -3973,6 +4515,8 @@ function doLogin(){
   errEl.classList.remove("show");
   const r=attemptLogin(user,pass);
   if(!r.success){ errEl.textContent=r.error; errEl.classList.add("show"); return; }
+  try{ showIntroLoader(6500); }catch(e){}
+  try{ _speakWelcome(r.user); }catch(e){}
   btn.disabled=true; btn.textContent="Signing in..."; spinner.classList.add("show");
   setTimeout(()=>{
     btn.disabled=false; btn.textContent="Sign In →"; spinner.classList.remove("show");
@@ -3990,7 +4534,7 @@ function doLogin(){
 function attemptLogin(user,pass){
   if(loginRole==="admin"){ try{ _admMigrate(); }catch(e){} const s=_admStudent(); if(!s) return{success:false,error:"❌ No admin has been assigned yet. Ask the Class Teacher to assign one."}; if(!(s.roll===user||s.admNo===user)||s.pass!==pass) return{success:false,error:"❌ Invalid admin credentials."}; return{success:true,user:{id:s.id,name:s.name,role:"classteacher",isAdmin:true,avatar:s.name.slice(0,2).toUpperCase(),roll:s.roll,admNo:s.admNo,class:"X - SBS",school:"USCD DAV Public School",joinedOn:s.joinedOn}}; }
   if(loginRole==="student"){ const sts=DB.get("students")||[],s=sts.find(x=>x.roll===user||x.admNo===user); if(!s||s.pass!==pass) return{success:false,error:"❌ Roll No / Admission No or password is incorrect."}; return{success:true,user:{id:s.id,name:s.name,role:"student",avatar:s.name.slice(0,2).toUpperCase(),roll:s.roll,admNo:s.admNo,class:"X - SBS",school:"USCD DAV Public School",joinedOn:s.joinedOn}}; }
-  const cred=FIXED[loginRole]; if(!cred||user!==loginRole||pass!==cred.pass) return{success:false,error:"❌ Invalid credentials."}; return{success:true,user:{...cred}};
+  const cred=FIXED[loginRole]; if(!cred||user!==loginRole||!_staffPassOk(loginRole,pass)) return{success:false,error:"❌ Invalid credentials."}; const pub={...cred}; delete pub.pass; return{success:true,user:pub};
 }
 
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&document.getElementById("authScreen").classList.contains("active")) doLogin(); });
@@ -4047,6 +4591,8 @@ function doLogout(){
     if(auth) auth.classList.remove("active");
     if(app)  app.classList.add("active");
     try{ initApp(); } catch(e){ clearSession(); location.reload(); }
+    try{ showIntroLoader(3500); }catch(e){}
+    try{ _speakWelcome(saved,true); }catch(e){}
     setTimeout(()=>{ try{_updateNotifEnableBtn();}catch(e){} }, 500);
   }, 400);
 })();
@@ -4063,7 +4609,8 @@ function initApp(){
   const canUpload=["teacher","classteacher","monitor"].includes(u.role),canNotice=["teacher","classteacher"].includes(u.role),isCT=u.role==="classteacher",canResults=["teacher","classteacher"].includes(u.role),canMonitor=["monitor","classteacher"].includes(u.role),canHW=["teacher","classteacher","monitor"].includes(u.role),canComplain=["teacher","classteacher"].includes(u.role);
   show("perm-upload",canUpload); show("perm-notice",canNotice); show("perm-ct",isCT); show("perm-results",canResults); show("perm-monitor",canMonitor); show("perm-hw",canHW); show("perm-complain",canComplain); show("perm-student",u.role==="student"); show("perm-admin",!!u.isAdmin); if(u.role==="student") updateLeaveStatusBadge(); if(u.role==="classteacher") updateLeaveCTBadge();
   populateAllSubjectSelects();
-  buildTTEditor(); renderTTPreview(); setAttDate(); populateAttHistFilter();
+  { const _cpb=document.getElementById("ctPassBtn"); if(_cpb) _cpb.style.display=u.isAdmin?"":"none"; }
+  _voiceBtnRefresh(); buildTTEditor(); renderTTPreview(); setAttDate(); populateAttHistFilter();
   if(isCT) _seedHouseAssignments();
   renderDashboard(); renderTTDisplay(); renderAttView(); renderResults(); populateLeaderboardTestSelect(); renderGallery(); renderMyUploads(); renderStudentsList(); renderEnteredResults(); renderCopySessionsList(); updateCTNotifBadge(); updateHWBadge(); renderPolls(); updatePollBadge(); updateExamBadge(); if(currentUser&&currentUser.role==="student"){ renderMyDuties(); updateLeaveStatusBadge(); renderMyFees(); } if(currentUser&&currentUser.role==="classteacher") updateLeaveCTBadge();
   if(canHW){ renderAllHW(); }
@@ -5183,7 +5730,8 @@ function renderStudentRollCall(){
   if(!students.length){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">👥</div><div class="empty-text">No students registered yet</div></div>`; return; }
   const dateEl=document.getElementById("attDate"),date=dateEl?dateEl.value:new Date().toISOString().split("T")[0];
   const allAtt=DB.get("studentAttendance")||{},dayAtt=allAtt[date]||{};
-  students.forEach(s=>{ if(dayAtt[s.id]) pendingStudentAtt[s.id]=dayAtt[s.id]; });
+  students.forEach(s=>{ if(dayAtt[s.id]&&pendingStudentAtt[s.id]===undefined) pendingStudentAtt[s.id]=dayAtt[s.id]; });
+  const _ds=document.getElementById("attDateStatus"); if(_ds){ const _n=Object.keys(dayAtt).length; _ds.innerHTML=!date?"":_n?`✏️ Attendance for <b>${_fmtAttDate(date)}</b> is already saved (${_n} student${_n===1?"":"s"}). Changing it here updates that record.`:`🆕 Nothing saved yet for <b>${_fmtAttDate(date)}</b>.`; }
   const isMob=window.innerWidth<=820;
   el.innerHTML=`<div style="display:grid;gap:7px;">`+students.map(s=>{
     const cur=pendingStudentAtt[s.id]||dayAtt[s.id]||"",pSel=cur==="present",aSel=cur==="absent",hSel=cur==="holiday";
@@ -5193,84 +5741,137 @@ function renderStudentRollCall(){
 }
 function setStudentAtt(sid,status){ pendingStudentAtt[sid]=status; renderStudentRollCall(); }
 function markAllAtt(status){ const students=DB.get("students")||[]; students.forEach(s=>{ pendingStudentAtt[s.id]=status; }); renderStudentRollCall(); showToast(status==="holiday"?"🏖️ All Holiday":status==="present"?"✓ All Present":"✗ All Absent"); }
-async function saveStudentAttendance(){ const dateEl=document.getElementById("attDate"); if(!dateEl||!dateEl.value){ showToast("❌ Select a date"); return; } if(!Object.keys(pendingStudentAtt).length){ showToast("❌ Mark at least one student"); return; } if(!await requireStepUp("save attendance")) return; const date=dateEl.value,allAtt=DB.get("studentAttendance")||{}; allAtt[date]={...(allAtt[date]||{}),...pendingStudentAtt}; DB.set("studentAttendance",allAtt); pendingStudentAtt={}; showToast("✅ Attendance saved for "+date+"!"); renderStudentRollCall(); renderAttHistory(); renderAttView(); }
+async function saveStudentAttendance(){
+  const dateEl=document.getElementById("attDate"); if(!dateEl||!dateEl.value){ showToast("❌ Select a date"); return; }
+  if(!Object.keys(pendingStudentAtt).length){ showToast("❌ Mark at least one student"); return; }
+  if(!await requireStepUp("save attendance")) return;
+  const date=dateEl.value,allAtt=DB.get("studentAttendance")||{},before={...(allAtt[date]||{})};
+  allAtt[date]={...before,...pendingStudentAtt};
+  const students=DB.get("students")||[];
+  const changes=Object.keys(pendingStudentAtt).map(sid=>{ const ov=before[sid],nv=pendingStudentAtt[sid]; if(!ov||ov===nv) return null; const s=students.find(x=>x.id===sid); return {field:s?s.name:sid,from:ov,to:nv}; }).filter(Boolean);
+  if(changes.length) logAudit("Attendance","edit",date,changes);
+  DB.set("studentAttendance",allAtt); pendingStudentAtt={};
+  showToast("✅ Attendance saved for "+date+"!"); renderStudentRollCall(); renderAttHistory(); renderAttView();
+}
+function _attStudentsSorted(){ return (DB.get("students")||[]).slice().sort((a,b)=>parseInt(a.roll)-parseInt(b.roll)); }
+function _fmtAttDate(d){
+  const p=String(d).split("-"); if(p.length!==3) return d;
+  const dt=new Date(+p[0],+p[1]-1,+p[2]);
+  return p[2]+"/"+p[1]+"/"+p[0]+" ("+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()]+")";
+}
+// Jump to "Mark Attendance" with a given date already selected (used when a searched date has no record yet)
+function goMarkAttFor(date){
+  const b=document.querySelector("[data-page=manage_attendance]"); if(b) nav(b);
+  const el=document.getElementById("attDate"); if(el) el.value=date;
+  pendingStudentAtt={}; renderStudentRollCall();
+  if(el){ try{ el.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} }
+}
+// ── Attendance history (Mark Attendance page): search by student / date / range / status ──
+let _attHistShowAll=false;
+function _attHistFilters(){ const v=id=>{ const e=document.getElementById(id); return e&&e.value?e.value:""; }; return {stu:v("attHistStudent"),exact:v("attHistDate"),from:v("attHistFrom"),to:v("attHistTo"),status:v("attHistStatus")}; }
+function clearAttHistFilters(){ ["attHistStudent","attHistDate","attHistFrom","attHistTo","attHistStatus"].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=""; }); _attHistShowAll=false; renderAttHistory(); }
+function showAllAttHist(){ _attHistShowAll=true; renderAttHistory(); }
 function renderAttHistory(){
   const el=document.getElementById("attLog"); if(!el) return;
-  const allAtt=DB.get("studentAttendance")||{},dates=Object.keys(allAtt).sort().reverse();
-  const filterStu=document.getElementById("attHistStudent")?.value||"";
-  if(!dates.length){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No attendance recorded yet</div></div>`; return; }
-  el.innerHTML=`<div style="display:grid;gap:8px;">`+dates.slice(0,30).map(date=>{
-    const dayAtt=allAtt[date],students=(DB.get("students")||[]).sort((a,b)=>parseInt(a.roll)-parseInt(b.roll));
-    const relevant=filterStu?students.filter(s=>s.id===filterStu):students; if(!relevant.length) return "";
-    const present=relevant.filter(s=>dayAtt[s.id]==="present").length,absent=relevant.filter(s=>dayAtt[s.id]==="absent").length,holiday=relevant.filter(s=>dayAtt[s.id]==="holiday").length;
-    return `<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;"><div style="display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;" onclick="toggleAttDay('attday-${date}')"><div style="font-size:13px;font-weight:600;flex:1;">📅 ${date}</div><span style="font-size:11px;background:rgba(61,186,126,.18);color:#3dba7e;padding:2px 8px;border-radius:8px;">${present}P</span><span style="font-size:11px;background:rgba(224,85,85,.15);color:#e05555;padding:2px 8px;border-radius:8px;">${absent}A</span>${holiday?`<span style="font-size:11px;background:rgba(232,160,32,.15);color:var(--gold);padding:2px 8px;border-radius:8px;">${holiday}H</span>`:""}<button class="btn btn-outline btn-sm" onclick="event.stopPropagation();editDayAtt('${date}')">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="event.stopPropagation();delDayAtt('${date}')">🗑️</button></div><div id="attday-${date}" style="display:none;padding:10px 13px;"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;">${relevant.map(s=>{ const st=dayAtt[s.id]||"—",col=st==="present"?"#3dba7e":st==="absent"?"#e05555":st==="holiday"?"var(--gold)":"var(--muted)",ico=st==="present"?"✓":st==="absent"?"✗":st==="holiday"?"H":"?"; return `<div style="display:flex;align-items:center;gap:7px;padding:5px 8px;background:rgba(255,255,255,0.02);border-radius:6px;"><span style="font-size:11px;color:var(--muted);min-width:22px;">${s.roll}</span><span style="font-size:12px;flex:1;">${s.name}</span><span style="font-size:12px;color:${col};font-weight:600;">${ico}</span></div>`; }).join("")}</div></div></div>`;
-  }).join("")+`</div>`;
+  const info=document.getElementById("attHistInfo"),allAtt=DB.get("studentAttendance")||{},f=_attHistFilters();
+  const searching=!!(f.stu||f.exact||f.from||f.to||f.status);
+  let dates=Object.keys(allAtt).sort().reverse();
+  if(!dates.length){ if(info) info.textContent=""; el.innerHTML=`<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No attendance recorded yet</div></div>`; return; }
+  const totalDays=dates.length;
+  dates=f.exact?dates.filter(d=>d===f.exact):dates.filter(d=>(!f.from||d>=f.from)&&(!f.to||d<=f.to));
+  const base=f.stu?_attStudentsSorted().filter(s=>s.id===f.stu):_attStudentsSorted();
+  let rows=dates.map(date=>{ const dayAtt=allAtt[date]||{},list=f.status?base.filter(s=>dayAtt[s.id]===f.status):base; return list.length?{date,dayAtt,list}:null; }).filter(Boolean);
+  const matched=rows.length,limit=(searching||_attHistShowAll)?matched:30;
+  rows=rows.slice(0,limit);
+  if(info) info.innerHTML=searching?`Found <b>${matched}</b> day${matched===1?"":"s"} out of ${totalDays} recorded`:(matched>limit?`Showing latest ${limit} of ${totalDays} recorded days`:`${totalDays} recorded day${totalDays===1?"":"s"}`);
+  if(!rows.length){
+    if(f.exact&&!allAtt[f.exact]) el.innerHTML=`<div class="empty-state"><div class="empty-icon">🔎</div><div class="empty-text">No attendance recorded for ${_fmtAttDate(f.exact)}</div><button class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="goMarkAttFor('${f.exact}')">📋 Mark attendance for this date</button></div>`;
+    else el.innerHTML=`<div class="empty-state"><div class="empty-icon">🔎</div><div class="empty-text">No records match these filters</div></div>`;
+    return;
+  }
+  const autoOpen=!!(f.exact||f.stu||f.status);
+  el.innerHTML=`<div style="display:grid;gap:8px;">`+rows.map(({date,dayAtt,list})=>{
+    const present=base.filter(s=>dayAtt[s.id]==="present").length,absent=base.filter(s=>dayAtt[s.id]==="absent").length,holiday=base.filter(s=>dayAtt[s.id]==="holiday").length;
+    return `<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;"><div style="display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;flex-wrap:wrap;" onclick="toggleAttDay('attday-${date}')"><div style="font-size:13px;font-weight:600;flex:1;min-width:150px;">📅 ${_fmtAttDate(date)}</div><span style="font-size:11px;background:rgba(61,186,126,.18);color:#3dba7e;padding:2px 8px;border-radius:8px;">${present}P</span><span style="font-size:11px;background:rgba(224,85,85,.15);color:#e05555;padding:2px 8px;border-radius:8px;">${absent}A</span>${holiday?`<span style="font-size:11px;background:rgba(232,160,32,.15);color:var(--gold);padding:2px 8px;border-radius:8px;">${holiday}H</span>`:""}<button class="btn btn-outline btn-sm" onclick="event.stopPropagation();editDayAtt('${date}')">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="event.stopPropagation();delDayAtt('${date}')">🗑️</button></div><div id="attday-${date}" style="display:${autoOpen?"":"none"};padding:10px 13px;"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;">${list.map(s=>{ const st=dayAtt[s.id]||"—",col=st==="present"?"#3dba7e":st==="absent"?"#e05555":st==="holiday"?"var(--gold)":"var(--muted)",ico=st==="present"?"✓":st==="absent"?"✗":st==="holiday"?"H":"?"; return `<div style="display:flex;align-items:center;gap:7px;padding:5px 8px;background:rgba(255,255,255,0.02);border-radius:6px;"><span style="font-size:11px;color:var(--muted);min-width:22px;">${s.roll}</span><span style="font-size:12px;flex:1;">${s.name}</span><span style="font-size:12px;color:${col};font-weight:600;">${ico}</span></div>`; }).join("")}</div></div></div>`;
+  }).join("")+`</div>`+(matched>limit?`<button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%;" onclick="showAllAttHist()">Show all ${matched} days</button>`:"");
 }
 function toggleAttDay(id){ const el=document.getElementById(id); if(el) el.style.display=el.style.display==="none"?"":"none"; }
 async function delDayAtt(date){ if(!await customConfirm("Attendance for "+date+" will be removed.","Delete Attendance","✅","Delete")) return; if(!await requireStepUp("delete this attendance record")) return; const a=DB.get("studentAttendance")||{}; const hadCount=a[date]?Object.keys(a[date]).length:0; delete a[date]; DB.set("studentAttendance",a); logAudit("Attendance","delete",date,null,hadCount?`${hadCount} student record(s) removed`:""); renderAttHistory(); renderAttView(); showToast("🗑️ Attendance deleted"); }
 
 function editDayAtt(date){
   const allAtt=DB.get("studentAttendance")||{},dayAtt=allAtt[date]||{};
-  const students=(DB.get("students")||[]).sort((a,b)=>parseInt(a.roll)-parseInt(b.roll));
   document.getElementById("editAttDate").value=date;
-  document.getElementById("editAttDateLabel").textContent="Date: "+date;
+  document.getElementById("editAttDateLabel").textContent="Date: "+_fmtAttDate(date);
+  const se=document.getElementById("editAttSearch"); if(se) se.value="";
   _pendingEditAtt={...dayAtt};
-  renderEditAttGrid(students);
+  renderEditAttGrid(_attStudentsSorted());
   openModal("editAttModal");
 }
 function renderEditAttGrid(students){
   const el=document.getElementById("editAttGrid"); if(!el) return;
-  el.innerHTML=students.map(s=>{
+  const top=el.scrollTop,q=(document.getElementById("editAttSearch")?.value||"").trim().toLowerCase();
+  const list=q?students.filter(s=>String(s.roll).toLowerCase()===q||String(s.name||"").toLowerCase().includes(q)||String(s.admNo||"").toLowerCase().includes(q)):students;
+  if(!list.length){ el.innerHTML=`<div style="font-size:12px;color:var(--muted);padding:10px;">No student matches your search</div>`; return; }
+  const btn=(sid,st,label,on,col,bg)=>`<button onclick="setEditAtt('${sid}','${st}')" style="padding:4px 8px;border-radius:6px;border:1.5px solid ${on?col:"rgba(255,255,255,0.18)"};background:${on?bg:"transparent"};color:${on?col:"var(--muted)"};font-size:11px;cursor:pointer;">${label}</button>`;
+  el.innerHTML=list.map(s=>{
     const cur=_pendingEditAtt[s.id]||"";
-    const pSel=cur==="present",aSel=cur==="absent",hSel=cur==="holiday";
     return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;">
       <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);min-width:28px;">${s.roll}</span>
       <span style="font-size:12px;flex:1;font-weight:500;">${s.name}</span>
-      <button onclick="setEditAtt('${s.id}','present',this)" style="padding:4px 8px;border-radius:6px;border:1.5px solid ${pSel?"#3dba7e":"rgba(61,186,126,0.3)"};background:${pSel?"rgba(61,186,126,0.25)":"transparent"};color:${pSel?"#3dba7e":"var(--muted)"};font-size:11px;cursor:pointer;">P</button>
-      <button onclick="setEditAtt('${s.id}','absent',this)" style="padding:4px 8px;border-radius:6px;border:1.5px solid ${aSel?"#e05555":"rgba(224,85,85,0.3)"};background:${aSel?"rgba(224,85,85,0.2)":"transparent"};color:${aSel?"#e05555":"var(--muted)"};font-size:11px;cursor:pointer;">A</button>
-      <button onclick="setEditAtt('${s.id}','holiday',this)" style="padding:4px 8px;border-radius:6px;border:1.5px solid ${hSel?"var(--gold)":"rgba(232,160,32,0.3)"};background:${hSel?"rgba(232,160,32,0.15)":"transparent"};color:${hSel?"var(--gold)":"var(--muted)"};font-size:11px;cursor:pointer;">H</button>
+      ${btn(s.id,"present","P",cur==="present","#3dba7e","rgba(61,186,126,0.25)")}${btn(s.id,"absent","A",cur==="absent","#e05555","rgba(224,85,85,0.2)")}${btn(s.id,"holiday","H",cur==="holiday","var(--gold)","rgba(232,160,32,0.15)")}${btn(s.id,"","—",!cur,"var(--muted)","rgba(255,255,255,0.08)")}
     </div>`;
   }).join("");
+  el.scrollTop=top;
 }
-function setEditAtt(sid,status,_btn){
-  _pendingEditAtt[sid]=status;
-  const students=(DB.get("students")||[]).sort((a,b)=>parseInt(a.roll)-parseInt(b.roll));
-  renderEditAttGrid(students);
-}
+function filterEditAtt(){ renderEditAttGrid(_attStudentsSorted()); }
+function setEditAtt(sid,status){ _pendingEditAtt[sid]=status; renderEditAttGrid(_attStudentsSorted()); }
+function setAllEditAtt(status){ _attStudentsSorted().forEach(s=>{ _pendingEditAtt[s.id]=status; }); renderEditAttGrid(_attStudentsSorted()); }
 async function saveEditedAtt(){
   const date=document.getElementById("editAttDate").value;
   if(!await requireStepUp("save these attendance edits")) return;
-  const allAtt=DB.get("studentAttendance")||{};
-  const before={...(allAtt[date]||{})};
-  allAtt[date]={...(allAtt[date]||{}),..._pendingEditAtt};
+  const allAtt=DB.get("studentAttendance")||{},before={...(allAtt[date]||{})},after={...before,..._pendingEditAtt};
+  Object.keys(after).forEach(k=>{ if(!after[k]) delete after[k]; }); // "—" = unmark this student
   const students=DB.get("students")||[];
   const changes=Object.keys(_pendingEditAtt).map(sid=>{
-    const s=students.find(x=>x.id===sid), ov=before[sid]||"not marked", nv=_pendingEditAtt[sid];
-    if(ov===nv) return null;
-    return {field:s?s.name:sid,from:ov,to:nv};
+    const s=students.find(x=>x.id===sid),ov=before[sid]||"not marked",nv=after[sid]||"not marked";
+    return ov===nv?null:{field:s?s.name:sid,from:ov,to:nv};
   }).filter(Boolean);
-  if(changes.length) logAudit("Attendance","edit",date,changes);
+  _pendingEditAtt={}; closeModal("editAttModal");
+  if(!changes.length){ showToast("ℹ️ No changes to save"); return; }
+  if(Object.keys(after).length) allAtt[date]=after; else delete allAtt[date];
+  logAudit("Attendance","edit",date,changes);
   DB.set("studentAttendance",allAtt);
-  _pendingEditAtt={};
-  closeModal("editAttModal");
   showToast("✅ Attendance updated!");
-  renderAttHistory(); renderAttView();
+  renderAttHistory(); renderAttView(); try{ renderStudentRollCall(); }catch(e){}
 }
 function populateAttHistFilter(){ const sel=document.getElementById("attHistStudent"); if(!sel) return; const students=(DB.get("students")||[]).sort((a,b)=>parseInt(a.roll)-parseInt(b.roll)); sel.innerHTML=`<option value="">— All Students —</option>`+students.map(s=>`<option value="${s.id}">${s.roll}. ${s.name}</option>`).join(""); }
 
+// ── Attendance page: search by date / range (all roles) ──
+function _attLookupState(){ const g=id=>{ const e=document.getElementById(id); return e&&e.value?e.value:""; }; const exact=g("attLkDate"),from=g("attLkFrom"),to=g("attLkTo"); return {exact,from,to,active:!!(exact||from||to)}; }
+function _attFilterDates(dates){ const f=_attLookupState(); if(f.exact) return dates.filter(d=>d===f.exact); return dates.filter(d=>(!f.from||d>=f.from)&&(!f.to||d<=f.to)); }
+function clearAttLookup(){ ["attLkDate","attLkFrom","attLkTo"].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=""; }); renderAttView(); }
+function _attLkNote(dates){ return _attLookupState().active?` <span style="font-size:11px;color:var(--muted);font-weight:400;">— ${dates.length} day${dates.length===1?"":"s"} in selected range</span>`:""; }
+function _attDayCardHTML(allAtt,students){
+  const f=_attLookupState(); if(!f.exact) return "";
+  const canEdit=currentUser&&currentUser.role==="classteacher",day=allAtt[f.exact];
+  if(!day||!Object.keys(day).length) return `<div class="card" style="margin-bottom:14px;"><div class="card-title">📅 ${_fmtAttDate(f.exact)}</div><div class="empty-state"><div class="empty-icon">🔎</div><div class="empty-text">No attendance recorded for this date</div>${canEdit?`<button class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="goMarkAttFor('${f.exact}')">📋 Mark attendance for this date</button>`:""}</div></div>`;
+  const cnt=st=>students.filter(s=>day[s.id]===st).length;
+  const chips=students.map(s=>{ const st=day[s.id]||"—",col=st==="present"?"#3dba7e":st==="absent"?"#e05555":st==="holiday"?"var(--gold)":"var(--muted)",ico=st==="present"?"✓":st==="absent"?"✗":st==="holiday"?"H":"?"; return `<div style="display:flex;align-items:center;gap:7px;padding:5px 8px;background:rgba(255,255,255,0.02);border-radius:6px;"><span style="font-size:11px;color:var(--muted);min-width:22px;">${s.roll}</span><span style="font-size:12px;flex:1;">${s.name}</span><span style="font-size:12px;color:${col};font-weight:600;">${ico}</span></div>`; }).join("");
+  return `<div class="card" style="margin-bottom:14px;"><div class="card-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">📅 ${_fmtAttDate(f.exact)} <span style="font-size:11px;background:rgba(61,186,126,.18);color:#3dba7e;padding:2px 8px;border-radius:8px;">${cnt("present")}P</span><span style="font-size:11px;background:rgba(224,85,85,.15);color:#e05555;padding:2px 8px;border-radius:8px;">${cnt("absent")}A</span>${cnt("holiday")?`<span style="font-size:11px;background:rgba(232,160,32,.15);color:var(--gold);padding:2px 8px;border-radius:8px;">${cnt("holiday")}H</span>`:""}${canEdit?`<button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="editDayAtt('${f.exact}')">✏️ Edit</button>`:""}</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;">${chips}</div></div>`;
+}
 function renderAttView(){
   const u=currentUser,el=document.getElementById("attViewContent"); if(!el) return;
-  const allAtt=DB.get("studentAttendance")||{},dates=Object.keys(allAtt);
+  const allAtt=DB.get("studentAttendance")||{},dates=_attFilterDates(Object.keys(allAtt));
   if(u.role==="student"){
     const myRecs=dates.sort().reverse().map(date=>{ const st=allAtt[date]&&allAtt[date][u.id]||null; return st?{date,status:st}:null; }).filter(Boolean);
     const present=myRecs.filter(r=>r.status==="present").length,absent=myRecs.filter(r=>r.status==="absent").length;
     const total=present+absent,pct=total?Math.round(present/total*100):0;
-    el.innerHTML=`<div class="two-col"><div class="card"><div class="card-title">📊 My Attendance</div>${myRecs.length?`<div style="display:grid;gap:6px;">${myRecs.slice(0,30).map(r=>{ const col=r.status==="present"?"#3dba7e":r.status==="absent"?"#e05555":"var(--gold)",ico=r.status==="present"?"✅":r.status==="absent"?"❌":"🏖️"; return `<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;"><span>${ico}</span><span style="flex:1;font-size:13px;">${r.date}</span><span style="font-size:11px;font-weight:600;color:${col};">${r.status.charAt(0).toUpperCase()+r.status.slice(1)}</span></div>`; }).join("")}</div>`:`<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No attendance marked yet</div></div>`}</div>
-    <div class="card"><div class="card-title">📈 My Summary</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px;"><div class="stat-card" style="padding:12px;"><div class="stat-num" style="font-size:24px;color:#3dba7e;">${present}</div><div class="stat-lbl">Present</div></div><div class="stat-card" style="padding:12px;"><div class="stat-num" style="font-size:24px;color:#e05555;">${absent}</div><div class="stat-lbl">Absent</div></div></div><div style="font-size:12px;color:var(--muted);margin-bottom:5px;">Attendance Rate</div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:${pct>=75?"#3dba7e":pct>=60?"var(--gold)":"#e05555"};">${pct}%</div><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;background:${pct>=75?"#3dba7e":pct>=60?"var(--gold)":"#e05555"};"></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px;">${pct>=75?"✅ Good attendance":"⚠️ Below 75%"}</div></div></div>`;
+    el.innerHTML=`<div class="two-col"><div class="card"><div class="card-title">📊 My Attendance</div>${myRecs.length?`<div style="display:grid;gap:6px;">${myRecs.slice(0,_attLookupState().active?100000:30).map(r=>{ const col=r.status==="present"?"#3dba7e":r.status==="absent"?"#e05555":"var(--gold)",ico=r.status==="present"?"✅":r.status==="absent"?"❌":"🏖️"; return `<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;"><span>${ico}</span><span style="flex:1;font-size:13px;">${_fmtAttDate(r.date)}</span><span style="font-size:11px;font-weight:600;color:${col};">${r.status.charAt(0).toUpperCase()+r.status.slice(1)}</span></div>`; }).join("")}</div>`:`<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">${_attLookupState().active?"No attendance recorded for the selected date(s)":"No attendance marked yet"}</div></div>`}</div>
+    <div class="card"><div class="card-title">📈 My Summary${_attLookupState().active?" <span style=\"font-size:11px;color:var(--muted);font-weight:400;\">(selected dates)</span>":""}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px;"><div class="stat-card" style="padding:12px;"><div class="stat-num" style="font-size:24px;color:#3dba7e;">${present}</div><div class="stat-lbl">Present</div></div><div class="stat-card" style="padding:12px;"><div class="stat-num" style="font-size:24px;color:#e05555;">${absent}</div><div class="stat-lbl">Absent</div></div></div><div style="font-size:12px;color:var(--muted);margin-bottom:5px;">Attendance Rate</div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:${pct>=75?"#3dba7e":pct>=60?"var(--gold)":"#e05555"};">${pct}%</div><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;background:${pct>=75?"#3dba7e":pct>=60?"var(--gold)":"#e05555"};"></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px;">${pct>=75?"✅ Good attendance":"⚠️ Below 75%"}</div></div></div>`;
   } else {
     const students=(DB.get("students")||[]).sort((a,b)=>parseInt(a.roll)-parseInt(b.roll));
     if(!students.length){ el.innerHTML=`<div class="card"><div class="empty-state"><div class="empty-icon">👥</div><div class="empty-text">No students registered</div></div></div>`; return; }
-    el.innerHTML=`<div class="card"><div class="card-title">👥 Class Attendance Summary</div><table class="students-table"><thead><tr><th>Roll</th><th>Name</th><th>Present</th><th>Absent</th><th>Holiday</th><th>Rate</th></tr></thead><tbody>`+students.map(s=>{ const p=dates.filter(d=>allAtt[d]&&allAtt[d][s.id]==="present").length,a=dates.filter(d=>allAtt[d]&&allAtt[d][s.id]==="absent").length,h=dates.filter(d=>allAtt[d]&&allAtt[d][s.id]==="holiday").length,t=p+a,pct=t?Math.round(p/t*100):null,col=pct===null?"var(--muted)":pct>=75?"#3dba7e":pct>=60?"var(--gold)":"#e05555"; return `<tr><td><span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);">${s.roll}</span></td><td style="font-weight:500;">${s.name}</td><td style="color:#3dba7e;">${p}</td><td style="color:#e05555;">${a}</td><td style="color:var(--gold);">${h}</td><td><span style="font-weight:700;color:${col};">${pct!==null?pct+"%":"—"}</span></td></tr>`; }).join("")+`</tbody></table></div>`;
+    el.innerHTML=_attDayCardHTML(allAtt,students)+`<div class="card"><div class="card-title">👥 Class Attendance Summary${_attLkNote(dates)}</div><table class="students-table"><thead><tr><th>Roll</th><th>Name</th><th>Present</th><th>Absent</th><th>Holiday</th><th>Rate</th></tr></thead><tbody>`+students.map(s=>{ const p=dates.filter(d=>allAtt[d]&&allAtt[d][s.id]==="present").length,a=dates.filter(d=>allAtt[d]&&allAtt[d][s.id]==="absent").length,h=dates.filter(d=>allAtt[d]&&allAtt[d][s.id]==="holiday").length,t=p+a,pct=t?Math.round(p/t*100):null,col=pct===null?"var(--muted)":pct>=75?"#3dba7e":pct>=60?"var(--gold)":"#e05555"; return `<tr><td><span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);">${s.roll}</span></td><td style="font-weight:500;">${s.name}</td><td style="color:#3dba7e;">${p}</td><td style="color:#e05555;">${a}</td><td style="color:var(--gold);">${h}</td><td><span style="font-weight:700;color:${col};">${pct!==null?pct+"%":"—"}</span></td></tr>`; }).join("")+`</tbody></table></div>`;
   }
 }
 
@@ -10134,13 +10735,13 @@ function _admPwTab(){
     const q=(s.name+" "+s.roll+" "+s.admNo).toLowerCase();
     return '<tr data-q="'+_admEsc(q)+'"><td>'+_admEsc(s.roll)+'</td><td style="font-weight:600;">'+_admEsc(s.name)+((_admStudent()||{}).id===s.id?' 🛡️':'')+'</td><td>'+_admEsc(s.admNo)+'</td>'+
       '<td><span class="adm-pw" data-sid="'+_admEsc(s.id)+'" data-shown="0" style="font-family:monospace;letter-spacing:.5px;">••••••</span> <button class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="adminPwToggle(this)">👁️</button></td>'+
-      '<td style="font-size:11px;color:var(--muted);">'+_admEsc(s.lastLogin||"Never")+'</td></tr>';
+      '<td style="font-size:11px;color:var(--muted);">'+_admEsc(s.lastLogin||"Never")+'</td><td><button class="btn btn-outline btn-sm" onclick="openStudentPwReset(\''+_admEsc(s.id)+'\')">♻️ Reset</button></td></tr>';
   }).join("");
   return '<div class="card"><div class="card-title">🔑 Student Passwords</div>'+
     '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.55;">Visible to the admin only. Please do not share or screenshot this page.</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;"><input class="mi-search" id="adminPwSearch" placeholder="Search by name or roll" aria-label="Search students" oninput="adminPwFilter()" style="margin:0;">'+
     '<button class="btn btn-outline btn-sm" id="adminPwAllBtn" onclick="adminPwToggleAll()">👁️ Show all</button></div>'+
-    '<div style="overflow-x:auto;"><table class="students-table"><thead><tr><th>Roll</th><th>Name</th><th>Adm No</th><th>Password</th><th>Last login</th></tr></thead><tbody id="adminPwBody">'+(rows||'<tr><td colspan="5" style="color:var(--muted);">No students registered yet.</td></tr>')+'</tbody></table></div></div>';
+    '<div style="overflow-x:auto;"><table class="students-table"><thead><tr><th>Roll</th><th>Name</th><th>Adm No</th><th>Password</th><th>Last login</th><th></th></tr></thead><tbody id="adminPwBody">'+(rows||'<tr><td colspan="6" style="color:var(--muted);">No students registered yet.</td></tr>')+'</tbody></table></div></div>';
 }
 function _admPwSet(span,show){
   if(!show){ span.textContent="••••••"; span.dataset.shown="0"; return; }
