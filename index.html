@@ -9,6 +9,7 @@
 <title>USCD DAV Public School — Class X SBS</title>
 <meta name="google-site-verification" content="VqZiqxs_IQGbPuzX13mXeD_KyXpYrRKf4z4GCQj5FWE" />
 
+
 <!-- 🔐 Local config — DO NOT commit this file. See config.example.js -->
 <script>
 // API key is handled server-side via Cloudflare Worker
@@ -14448,9 +14449,6 @@ function _ttSubjectOptions(row){
   .topbar{padding-top:calc(10px + env(safe-area-inset-top,0px)) !important;padding-right:max(12px,env(safe-area-inset-right,0px)) !important}
   .mob-toggle{top:calc(10px + env(safe-area-inset-top,0px)) !important;left:max(10px,env(safe-area-inset-left,0px)) !important;width:40px !important;height:40px !important}
   .pages{padding-left:max(14px,env(safe-area-inset-left,0px)) !important;padding-right:max(14px,env(safe-area-inset-right,0px)) !important;-webkit-overflow-scrolling:touch}
-  .topbar-right{min-width:0;flex-shrink:1 !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .topbar-right::-webkit-scrollbar{display:none}
-  .topbar-right>*{flex-shrink:0}
   #aiTutorBtn{margin-bottom:env(safe-area-inset-bottom,0px)}
   #authScreen{padding-top:calc(20px + env(safe-area-inset-top,0px)) !important;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px)) !important;-webkit-overflow-scrolling:touch}
 
@@ -14513,6 +14511,37 @@ function _ttSubjectOptions(row){
     backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 }
 
+/* ── Phone top bar: fixed in place, two tidy rows, every icon visible ── */
+@media screen and (max-width:820px){
+  html{overflow:hidden !important;height:100%}
+  body{position:fixed !important;inset:0;width:100%;height:100%;overflow:hidden !important;overscroll-behavior:none}
+  .main-area{min-height:0}
+  .topbar{flex-wrap:wrap;align-items:center;row-gap:8px;padding-left:max(12px,env(safe-area-inset-left,0px)) !important;position:relative;z-index:60;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .topbar-left{flex:1 1 100%;min-width:0;min-height:40px;padding-left:44px}
+  .topbar-right{flex:1 1 100% !important;width:100%;min-width:0;overflow:visible !important;flex-wrap:wrap;gap:6px !important}
+  .topbar-right>*{flex-shrink:0}
+  .topbar-right .icon-btn{width:34px !important;height:34px !important}
+  .topbar-right .mi-ask-btn{width:auto !important;padding:0 10px;gap:4px}
+  .topbar-right .mi-ask-btn kbd{display:none}
+}
+/* Narrow phones: search becomes a magnifier button that expands when tapped, so every icon fits on one row */
+@media screen and (max-width:559px){
+  .topbar-right{position:relative;justify-content:flex-end;gap:5px !important}
+  .topbar-right .icon-btn{width:32px !important;height:32px !important}
+  .topbar-right .mi-ask-btn span{display:none}
+  .topbar-right .search-input{flex:0 0 32px;width:32px !important;height:32px;padding:0 !important;box-sizing:border-box;cursor:pointer;color:transparent;caret-color:transparent;border-radius:8px;
+    background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9B4C8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/16px no-repeat}
+  .topbar-right .search-input::placeholder{color:transparent}
+  .topbar-right .search-input:focus{position:absolute;left:0;right:0;top:0;width:auto !important;height:34px;flex:none;z-index:70;padding:0 12px !important;cursor:text;color:var(--white);caret-color:auto;background:#101a2e;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .topbar-right .search-input:focus::placeholder{color:var(--muted)}
+}
+/* Landscape phones: back to a single compact row */
+@media screen and (max-width:820px) and (min-width:560px){
+  .topbar{flex-wrap:nowrap}
+  .topbar-left{flex:1 1 auto}
+  .topbar-right{flex:0 1 auto !important;width:auto;flex-wrap:nowrap}
+  .topbar-right .search-input{flex:0 0 140px;width:140px !important}
+}
 /* ── iOS only: inputs under 16px make Safari zoom the page on focus ── */
 @supports (-webkit-touch-callout:none){
   @media screen and (max-width:820px){
